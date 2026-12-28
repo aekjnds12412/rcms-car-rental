@@ -417,6 +417,9 @@
     const isEv = lx.nhienLieu === 'Điện';
     const segmentLabel = lx.soCho >= 7 ? 'Xe 7 chỗ (Gia đình / Doanh nghiệp)' : (isEv ? 'Ô tô điện thông minh 5 chỗ' : 'Xe 5 chỗ tiện nghi');
 
+    const defaultPicked = readyCars[0] || null;
+    let selectedMaXe = defaultPicked ? defaultPicked.maXe : '';
+
     const bodyHtml = `
       <div class="car-detail-hero">
         <div class="car-detail-photo">
@@ -471,11 +474,15 @@
       </div>
 
       <div style="margin-top:14px">
-        <div style="font-size:13.5px;font-weight:700;margin-bottom:8px">Danh sách xe thực tế đang quản lí tại Bãi RCMS (${cars.length} xe)</div>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px">
+          <div style="font-size:13.5px;font-weight:700">Danh sách xe thực tế tại Bãi RCMS (${cars.length} xe)</div>
+          <div style="font-size:12px;color:var(--text-secondary)">${readyCars.length > 1 ? 'Bấm chọn 1 trong các xe sẵn sàng bên dưới để đặt đúng biển số &amp; màu xe' : readyCars.length === 1 ? 'Đã tự động chọn xe đang sẵn sàng' : 'Hiện chưa có xe sẵn sàng tại bãi'}</div>
+        </div>
         <div class="table-wrap" style="border:1px solid var(--border);border-radius:8px">
           <table>
             <thead>
               <tr>
+                <th style="width:46px;text-align:center">Chọn</th>
                 <th>Biển số</th>
                 <th>Màu sắc</th>
                 <th class="num">Năm SX</th>
@@ -486,44 +493,79 @@
               </tr>
             </thead>
             <tbody>
-              ${cars.map((c) => `
-                <tr>
-                  <td><strong>${VF.esc(c.bienSo)}</strong></td>
-                  <td>${VF.esc(c.mau)}</td>
-                  <td class="num">${c.namSX}</td>
-                  <td class="num">${Number(c.soKm || 0).toLocaleString('vi-VN')} km</td>
-                  <td class="num">${c.mucNhienLieu}%</td>
-                  <td><code>${VF.esc(c.viTriO)}</code></td>
-                  <td>${statusBadge(c.trangThai)}</td>
-                </tr>
-              `).join('')}
+              ${cars.map((c) => {
+                const isReady = c.trangThai === 'Sẵn sàng';
+                const isSelected = c.maXe === selectedMaXe;
+                return `
+                  <tr class="car-pick-row ${isReady ? 'is-selectable' : 'is-disabled'} ${isSelected ? 'is-selected' : ''}" data-pick-maxe="${VF.esc(c.maXe)}" data-ready="${isReady ? '1' : '0'}">
+                    <td style="text-align:center">
+                      <input type="radio" name="detailPickVehicle" value="${VF.esc(c.maXe)}" ${isSelected ? 'checked' : ''} ${isReady ? '' : 'disabled'} aria-label="Chọn xe biển số ${VF.esc(c.bienSo)} màu ${VF.esc(c.mau)}">
+                    </td>
+                    <td><strong>${VF.esc(c.bienSo)}</strong></td>
+                    <td>${VF.esc(c.mau)}</td>
+                    <td class="num">${c.namSX}</td>
+                    <td class="num">${Number(c.soKm || 0).toLocaleString('vi-VN')} km</td>
+                    <td class="num">${c.mucNhienLieu}%</td>
+                    <td><code>${VF.esc(c.viTriO)}</code></td>
+                    <td>${statusBadge(c.trangThai)}</td>
+                  </tr>
+                `;
+              }).join('')}
             </tbody>
           </table>
         </div>
       </div>
     `;
 
+    const buildBookLabel = (maXe) => {
+      const picked = cars.find((c) => c.maXe === maXe);
+      return picked
+        ? `${VF.icon('calendar', 16)} Đặt xe ${VF.esc(picked.bienSo)} (${VF.esc(picked.mau)})`
+        : `${VF.icon('calendar', 16)} Đặt xe &amp; Cọc giữ chỗ ngay`;
+    };
+
     VF.openDialog(
       `Chi tiết xe – ${lx.tenLoaiXe}`,
       bodyHtml,
       `<button type="button" class="btn" data-close-dialog>Đóng</button>
-       <button type="button" id="detailBookNowBtn" class="btn btn-primary" ${kh && kh.trangThai === 'Cấm thuê' ? 'disabled' : ''}>${VF.icon('calendar', 16)} Đặt xe &amp; Cọc giữ chỗ ngay</button>`,
+       <button type="button" id="detailBookNowBtn" class="btn btn-primary" ${kh && kh.trangThai === 'Cấm thuê' ? 'disabled' : ''}>${buildBookLabel(selectedMaXe)}</button>`,
       { wide: true }
     );
 
     const bookBtn = document.getElementById('detailBookNowBtn');
+    const selectVehicleRow = (maXe) => {
+      selectedMaXe = maXe;
+      document.querySelectorAll('#vfDialogBody .car-pick-row').forEach((tr) => {
+        const match = tr.dataset.pickMaxe === maXe;
+        tr.classList.toggle('is-selected', match);
+        const radio = tr.querySelector('input[type="radio"]');
+        if (radio) radio.checked = match;
+      });
+      if (bookBtn) bookBtn.innerHTML = buildBookLabel(maXe);
+    };
+
+    document.querySelectorAll('#vfDialogBody .car-pick-row[data-ready="1"]').forEach((tr) => {
+      tr.addEventListener('click', () => selectVehicleRow(tr.dataset.pickMaxe));
+    });
+
     if (bookBtn) {
       bookBtn.addEventListener('click', () => {
-        V.openBookingModal(lx.maLoaiXe, preferredMode);
+        V.openBookingModal(lx.maLoaiXe, preferredMode, selectedMaXe);
       });
     }
   };
 
   /* Modal: 5.1.1 -> 5.1.4 Đặt xe & Cọc giữ chỗ trực tuyến */
-  V.openBookingModal = function (maLoaiXe, preferredMode) {
+  V.openBookingModal = function (maLoaiXe, preferredMode, preselectedMaXe) {
     const kh = VF.engine.getKH(VF.ui.activeActorId) || VF.state.d4_khach_hang[0];
     const lx = VF.engine.getLoaiXe(maLoaiXe);
     if (!lx || !kh) return;
+
+    const carsOfModel = VF.state.d2_xe.filter((x) => x.maLoaiXe === maLoaiXe);
+    const defaultCar = (preselectedMaXe && carsOfModel.find((x) => x.maXe === preselectedMaXe && x.trangThai === 'Sẵn sàng'))
+      || carsOfModel.find((x) => x.trangThai === 'Sẵn sàng')
+      || carsOfModel[0];
+    const initialMaXe = defaultCar ? defaultCar.maXe : '';
 
     const tomorrow = new Date();
     tomorrow.setDate(tomorrow.getDate() + 1);
@@ -547,6 +589,15 @@
           <select id="bkMode" name="hinhThucThue">
             <option value="Tự lái" ${defaultMode === 'Tự lái' ? 'selected' : ''}>Tự lái (nhận &amp; trả tại bãi – cần GPLX)</option>
             <option value="Có tài xế" ${defaultMode === 'Có tài xế' ? 'selected' : ''}>Có tài xế công ty (đón tại điểm đón)</option>
+          </select>
+        </div>
+        <div class="form-field full">
+          <label for="bkVehicle">Chọn xe cụ thể (Biển số &amp; Màu sắc)</label>
+          <select id="bkVehicle" name="maXe">
+            ${carsOfModel.map((c) => {
+              const isAvail = c.trangThai !== 'Đang bảo trì' && c.trangThai !== 'Ngưng hoạt động';
+              return `<option value="${VF.esc(c.maXe)}" ${c.maXe === initialMaXe ? 'selected' : ''} ${isAvail ? '' : 'disabled'}>${VF.esc(c.bienSo)} – ${VF.esc(c.mau)} (${c.namSX} • Ô ${VF.esc(c.viTriO)} • ${VF.esc(c.trangThai)})</option>`;
+            }).join('')}
           </select>
         </div>
         <div class="form-field">
@@ -634,6 +685,7 @@
       const res = VF.engine.createDepositRequest({
         maKH: kh.maKH,
         maLoaiXe,
+        maXe: fd.get('maXe'),
         hinhThucThue: fd.get('hinhThucThue'),
         thoiGianNhan: fd.get('thoiGianNhan'),
         thoiGianTraDuKien: fd.get('thoiGianTraDuKien'),
@@ -698,6 +750,11 @@
               <span>Phương thức</span>
               <strong>${VF.esc(req.method)}</strong>
             </div>
+            ${req.bookingDraft && req.bookingDraft.bienSo ? `
+            <div class="bank-info-row">
+              <span>Xe đã chọn</span>
+              <strong>${VF.esc(req.bookingDraft.bienSo)}</strong>
+            </div>` : ''}
           </div>
           <div style="font-size:12px;color:var(--text-secondary);margin-top:8px">
             Vui lòng quét mã VietQR bên trái hoặc chuyển khoản đúng số tiền và nội dung để hệ thống RCMS xác nhận giao dịch.

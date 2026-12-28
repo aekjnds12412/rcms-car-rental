@@ -737,10 +737,19 @@
         return { ok: false, error: 'Voucher không hợp lệ, đã sử dụng hoặc đã hết hạn.' };
       }
     }
-    /* 5.1.2 Tìm xe đúng loại còn trống */
+    /* 5.1.2 Tìm xe đúng loại còn trống (hỗ trợ khách chọn đích danh xe cụ thể) */
     const candidateCars = VF.state.d2_xe.filter((x) => x.maLoaiXe === input.maLoaiXe && E.isVehicleAvailable(x.maXe, input.thoiGianNhan, input.thoiGianTraDuKien));
     if (candidateCars.length === 0) {
       return { ok: false, error: 'Hiện không còn xe trống thuộc loại này trong khoảng thời gian yêu cầu.' };
+    }
+    let selectedCar = candidateCars[0];
+    if (input.maXe) {
+      const picked = candidateCars.find((x) => x.maXe === input.maXe);
+      if (!picked) {
+        const exact = VF.state.d2_xe.find((x) => x.maXe === input.maXe);
+        return { ok: false, error: `Xe ${exact ? exact.bienSo : input.maXe} hiện không khả dụng hoặc bị trùng lịch trong khung giờ này. Vui lòng chọn xe khác.` };
+      }
+      selectedCar = picked;
     }
     /* 5.1.3 Kiểm tra suất tài xế nếu thuê có tài xế */
     if (input.hinhThucThue === 'Có tài xế') {
@@ -749,7 +758,6 @@
         return { ok: false, error: 'Hiện đã hết suất tài xế phục vụ trong khoảng thời gian yêu cầu.' };
       }
     }
-    const selectedCar = candidateCars[0];
     const estimate = E.estimateBooking(input);
     return { ok: true, selectedCar, estimate };
   };

@@ -1296,6 +1296,12 @@ dialog.vf-dialog.vf-dialog-wide {
   color: #334155;
 }
 .car-detail-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.car-pick-row.is-selectable { cursor: pointer; transition: background 0.14s ease; }
+.car-pick-row.is-selectable:hover { background: #FFF5F5; }
+.car-pick-row.is-selected { background: #FEF2F2; box-shadow: inset 3px 0 0 var(--brand); }
+.car-pick-row.is-disabled { opacity: 0.56; cursor: not-allowed; }
+.car-pick-row input[type="radio"] { width: 16px; height: 16px; accent-color: var(--brand); cursor: pointer; }
+.car-pick-row.is-disabled input[type="radio"] { cursor: not-allowed; }
 
 dialog.vf-dialog:modal {
   overscroll-behavior: contain;
