@@ -70,11 +70,13 @@
   }
   V.mockQrSvg = mockQrSvg;
 
-  function renderCarPhoto(lx) {
+  function renderCarPhoto(lx, idx) {
     if (lx.anhXe) {
+      const isLcpCandidate = typeof idx === 'number' && idx < 2;
+      const priorityAttrs = isLcpCandidate ? 'fetchpriority="high"' : 'loading="lazy"';
       return `
         <div class="car-photo-wrap ${lx.studioImg ? 'studio' : ''}">
-          <img src="${VF.esc(lx.anhXe)}" alt="${VF.esc(lx.tenLoaiXe)}" loading="lazy">
+          <img src="${VF.esc(lx.anhXe)}" alt="${VF.esc(lx.tenLoaiXe)}" width="960" height="540" ${priorityAttrs}>
           ${lx.badgeTag ? `<span class="car-hot-badge ${lx.nhienLieu === 'Điện' ? 'ev' : lx.badgeTag === 'VIP' ? 'vip' : ''}">${VF.esc(lx.badgeTag)}</span>` : ''}
           <div class="car-star-bar">
             <span class="stars-gold" aria-label="Đánh giá 5 sao">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
@@ -191,12 +193,12 @@
 
               ${list.length ? `
                 <div class="fleet-grid-pub">
-                  ${list.map((lx) => {
+                  ${list.map((lx, idx) => {
                     const carsOfType = VF.state.d2_xe.filter((x) => x.maLoaiXe === lx.maLoaiXe);
                     const readyOfType = carsOfType.filter((x) => x.trangThai === 'Sẵn sàng').length;
                     return `
                       <article class="rcms-car-card">
-                        ${renderCarPhoto(lx)}
+                        ${renderCarPhoto(lx, idx)}
                         <div class="car-card-body">
                           <h4 class="car-card-title">${VF.esc(lx.tenLoaiXe)}</h4>
                           <div class="car-card-specs">${VF.esc(lx.cauHinh)}</div>
@@ -516,7 +518,7 @@
     const bodyHtml = `
       <div class="qr-card qr-card-vietqr">
         <div class="vietqr-box">
-          <img src="images/vietqr-rcms.jpg" alt="Mã VietQR MB Bank – NGUYEN TRONG TRINH – 0905032633" class="vietqr-img">
+          <img src="images/vietqr-rcms.jpg" alt="Mã VietQR MB Bank – NGUYEN TRONG TRINH – 0905032633" width="360" height="436" class="vietqr-img">
           <div class="vietqr-caption">Quét mã bằng ứng dụng Ngân hàng / VietQR</div>
         </div>
         <div class="vietqr-details">

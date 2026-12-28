@@ -330,14 +330,16 @@
               <div id="authErrorBox" class="alert-box alert-danger" style="display:none;margin:0"></div>
               <div class="form-field">
                 <label for="authLoginUser">Tên đăng nhập hoặc Số điện thoại <span class="req-star">*</span></label>
-                <input id="authLoginUser" name="username" type="text" autocomplete="username" placeholder="Nhập tên đăng nhập hoặc SĐT" required>
+                <input id="authLoginUser" name="username" type="text" autocomplete="username" spellcheck="false" autocapitalize="none" autocorrect="off" enterkeyhint="next" data-error="errLoginUser" placeholder="Nhập tên đăng nhập hoặc SĐT" required>
+                <div id="errLoginUser" class="field-error-msg">Vui lòng nhập tên đăng nhập hoặc số điện thoại.</div>
               </div>
               <div class="form-field">
                 <label for="authLoginPass">Mật khẩu <span class="req-star">*</span></label>
                 <div class="pass-input-wrap">
-                  <input id="authLoginPass" name="password" type="password" autocomplete="current-password" placeholder="Nhập mật khẩu của bạn" required>
+                  <input id="authLoginPass" name="password" type="password" autocomplete="current-password" enterkeyhint="done" data-error="errLoginPass" placeholder="Nhập mật khẩu của bạn" required>
                   <button type="button" class="pass-toggle-btn" data-toggle-pass="authLoginPass" aria-label="Hiện hoặc ẩn mật khẩu">${VF.icon('eye', 17)}</button>
                 </div>
+                <div id="errLoginPass" class="field-error-msg">Vui lòng nhập mật khẩu.</div>
               </div>
               <div class="auth-meta-row">
                 <label class="auth-remember-row">
@@ -360,33 +362,39 @@
               <div class="auth-reg-grid">
                 <div class="form-field">
                   <label for="regFullName">Họ và tên <span class="req-star">*</span></label>
-                  <input id="regFullName" name="full_name" type="text" autocomplete="name" placeholder="Nguyễn Văn An" required>
+                  <input id="regFullName" name="full_name" type="text" autocomplete="name" enterkeyhint="next" data-error="errRegName" placeholder="Nguyễn Văn An" required>
+                  <div id="errRegName" class="field-error-msg">Vui lòng nhập họ và tên.</div>
                 </div>
                 <div class="form-field">
                   <label for="regUsername">Tên đăng nhập <span class="req-star">*</span></label>
-                  <input id="regUsername" name="username" type="text" autocomplete="username" placeholder="Viết liền, tối thiểu 3 ký tự" required>
+                  <input id="regUsername" name="username" type="text" autocomplete="username" spellcheck="false" autocapitalize="none" autocorrect="off" enterkeyhint="next" minlength="3" pattern="^\S{3,}$" data-error="errRegUser" placeholder="Viết liền, tối thiểu 3 ký tự" required>
+                  <div id="errRegUser" class="field-error-msg">Tối thiểu 3 ký tự và không có dấu cách.</div>
                 </div>
                 <div class="form-field">
                   <label for="regPhone">Số điện thoại <span class="req-star">*</span></label>
-                  <input id="regPhone" name="phone" type="tel" autocomplete="tel" placeholder="0912345678" required>
+                  <input id="regPhone" name="phone" type="tel" autocomplete="tel" inputmode="tel" enterkeyhint="next" data-error="errRegPhone" placeholder="0912345678" required>
+                  <div id="errRegPhone" class="field-error-msg">Vui lòng nhập số điện thoại.</div>
                 </div>
                 <div class="form-field">
                   <label for="regEmail">Email</label>
-                  <input id="regEmail" name="email" type="email" autocomplete="email" placeholder="ten@email.com">
+                  <input id="regEmail" name="email" type="email" autocomplete="email" spellcheck="false" enterkeyhint="next" data-error="errRegEmail" placeholder="ten@email.com">
+                  <div id="errRegEmail" class="field-error-msg">Vui lòng nhập đúng định dạng email (vd: ten@email.com).</div>
                 </div>
                 <div class="form-field">
                   <label for="regPass">Mật khẩu <span class="req-star">*</span></label>
                   <div class="pass-input-wrap">
-                    <input id="regPass" name="password" type="password" autocomplete="new-password" placeholder="Tối thiểu 6 ký tự" required>
+                    <input id="regPass" name="password" type="password" autocomplete="new-password" enterkeyhint="next" minlength="6" data-error="errRegPass" placeholder="Tối thiểu 6 ký tự" required>
                     <button type="button" class="pass-toggle-btn" data-toggle-pass="regPass" aria-label="Hiện hoặc ẩn mật khẩu">${VF.icon('eye', 17)}</button>
                   </div>
+                  <div id="errRegPass" class="field-error-msg">Mật khẩu cần tối thiểu 6 ký tự.</div>
                 </div>
                 <div class="form-field">
                   <label for="regPassConfirm">Nhập lại mật khẩu <span class="req-star">*</span></label>
                   <div class="pass-input-wrap">
-                    <input id="regPassConfirm" name="password_confirm" type="password" autocomplete="new-password" placeholder="Nhập lại mật khẩu" required>
+                    <input id="regPassConfirm" name="password_confirm" type="password" autocomplete="new-password" enterkeyhint="done" minlength="6" data-error="errRegPass2" placeholder="Nhập lại mật khẩu" required>
                     <button type="button" class="pass-toggle-btn" data-toggle-pass="regPassConfirm" aria-label="Hiện hoặc ẩn mật khẩu">${VF.icon('eye', 17)}</button>
                   </div>
+                  <div id="errRegPass2" class="field-error-msg">Vui lòng nhập lại mật khẩu khớp ở trên.</div>
                 </div>
                 <div class="form-field full">
                   <label for="regRole">Loại tài khoản</label>
@@ -433,6 +441,36 @@
         box.style.display = 'block';
       }
     };
+
+    const activeForm = gate.querySelector('form');
+    if (activeForm) {
+      const supportsUserInvalid = typeof CSS !== 'undefined' && CSS.supports && CSS.supports('selector(:user-invalid)');
+      const linkErr = (el, shown) => {
+        const errId = el.dataset.error;
+        if (!errId) return;
+        const ids = (el.getAttribute('aria-describedby') || '').split(/\s+/).filter((id) => id && id !== errId);
+        if (shown) ids.push(errId);
+        if (ids.length) el.setAttribute('aria-describedby', ids.join(' '));
+        else el.removeAttribute('aria-describedby');
+      };
+      const syncFieldAria = (el, forceCheck) => {
+        if (!el || !el.matches || !el.matches('input, select, textarea')) return;
+        const isInvalid = supportsUserInvalid && !forceCheck ? el.matches(':user-invalid') : !el.validity.valid;
+        if (!supportsUserInvalid) {
+          el.classList.toggle('user-invalid-fallback', isInvalid);
+          el.classList.toggle('user-valid-fallback', !isInvalid);
+        }
+        el.setAttribute('aria-invalid', isInvalid ? 'true' : 'false');
+        linkErr(el, isInvalid);
+      };
+      activeForm.querySelectorAll('input, select, textarea').forEach((el) => el.setAttribute('aria-invalid', 'false'));
+      activeForm.addEventListener('blur', (e) => {
+        if (e.target && e.target.value !== '') syncFieldAria(e.target, false);
+      }, true);
+      activeForm.addEventListener('input', (e) => {
+        if (e.target && e.target.getAttribute('aria-invalid') === 'true') syncFieldAria(e.target, false);
+      });
+    }
 
     const loginForm = gate.querySelector('#authLoginForm');
     if (loginForm) {
@@ -603,6 +641,20 @@
     if (opsOut) opsOut.addEventListener('click', doLogout);
 
     document.getElementById('vfDialogClose').addEventListener('click', VF.closeDialog);
+    const vfDlg = document.getElementById('vfDialog');
+    if (vfDlg && !('closedBy' in HTMLDialogElement.prototype)) {
+      vfDlg.addEventListener('click', (event) => {
+        if (event.target !== vfDlg) return;
+        const rect = vfDlg.getBoundingClientRect();
+        const isDialogContent = (
+          rect.top <= event.clientY &&
+          event.clientY <= rect.top + rect.height &&
+          rect.left <= event.clientX &&
+          event.clientX <= rect.left + rect.width
+        );
+        if (!isDialogContent) vfDlg.close();
+      });
+    }
     document.getElementById('menuBtn').addEventListener('click', () => {
       document.getElementById('sidebar').classList.toggle('open');
       document.getElementById('sidebarScrim').classList.toggle('open');
