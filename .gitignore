@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+rcms_auth.db
+rcms_auth.db-*
+.DS_Store
+Thumbs.db

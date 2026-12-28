@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RCMS – Hệ thống Quản lí Cho thuê Ô tô</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="mode-storefront">
+  <!-- AUTHENTICATION GATE (First screen: Login & Register persisted in real SQLite 3) -->
+  <section id="authGate" class="auth-gate" aria-label="Đăng nhập và Đăng ký RCMS" style="display:none"></section>
+
+  <!-- STOREFRONT HEADER (Inspired by Thuê Xe Đông Dương, modernized for RCMS) -->
+  <header id="publicHeader" class="pub-header">
+    <div class="pub-top-bar">
+      <div class="pub-container pub-top-inner">
+        <div class="pub-greeting">Kính chào quý khách hàng đến với <strong>Hệ thống Quản lí Thuê xe RCMS</strong> • 1 bãi đỗ trung tâm TP.HCM</div>
+        <div class="pub-top-controls">
+          <div class="role-switcher role-switcher-inv">
+            <label for="pubRoleSelect">Vai trò:</label>
+            <select id="pubRoleSelect" aria-label="Chọn vai trò thao tác">
+              <option value="KH">Khách hàng (KH)</option>
+              <option value="NV">Nhân viên quầy/bãi (NV)</option>
+              <option value="TX">Tài xế (TX)</option>
+              <option value="QL">Quản lí (QL)</option>
+              <option value="BPKT">Bộ phận kỹ thuật (BPKT)</option>
+              <option value="CTT">Cổng thanh toán (CTT)</option>
+            </select>
+          </div>
+          <div id="pubActorWrap" class="role-switcher role-switcher-inv">
+            <select id="pubActorSelect" aria-label="Chọn hồ sơ khách hàng"></select>
+          </div>
+          <span id="pubUserPill" class="user-session-pill user-session-inv" style="display:none"></span>
+          <button type="button" id="pubLogoutBtn" class="btn-logout-inv" style="display:none" title="Đăng xuất tài khoản">Đăng xuất</button>
+          <button type="button" id="pubNotifBtn" class="icon-btn icon-btn-inv" aria-label="Xem thông báo">
+            <span id="pubNotifIcon"></span>
+            <span id="pubNotifBadge" class="dot-count" style="display:none">0</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="pub-main-nav">
+      <div class="pub-container pub-nav-inner">
+        <a href="#top" id="pubLogoLink" class="pub-logo-card" aria-label="Trang chủ RCMS">
+          <span class="pub-logo-emblem" id="pubLogoIcon"></span>
+          <span class="pub-logo-text">
+            <strong>RCMS</strong>
+            <small>RENTAL CAR SYSTEM</small>
+          </span>
+        </a>
+
+        <nav class="pub-links" aria-label="Điều hướng khách hàng">
+          <button type="button" class="pub-link active" data-pub-view="cust_catalog" data-pub-tab="all">TRANG CHỦ</button>
+          <button type="button" class="pub-link" data-pub-view="cust_catalog" data-pub-tab="self">XE TỰ LÁI</button>
+          <button type="button" class="pub-link" data-pub-view="cust_catalog" data-pub-tab="driver">XE CÓ TÀI XẾ</button>
+          <button type="button" class="pub-link" data-pub-view="cust_catalog" data-pub-tab="ev">XE ĐIỆN</button>
+          <button type="button" class="pub-link" data-pub-view="cust_bookings">PHIẾU ĐẶT &amp; HỢP ĐỒNG</button>
+          <button type="button" class="pub-link" data-pub-view="cust_profile">HỒ SƠ &amp; VIP</button>
+          <button type="button" class="pub-link pub-link-ops" id="pubSwitchOpsBtn">VẬN HÀNH NỘI BỘ</button>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- INTERNAL OPERATIONS APP SHELL (NV / TX / QL / BPKT / CTT) -->
+  <div id="opsShell" class="app-shell" style="display:none">
+    <div id="sidebarScrim" class="sidebar-scrim" aria-hidden="true"></div>
+
+    <aside id="sidebar" class="sidebar" aria-label="Điều hướng vận hành">
+      <div class="brand-bar">
+        <div class="brand-mark" id="brandIcon"></div>
+        <div>
+          <div class="brand-name">RCMS Ops</div>
+          <div class="brand-sub">Quản trị Cho thuê Ô tô</div>
+        </div>
+      </div>
+
+      <nav id="sidebarNav" class="nav-scroll"></nav>
+
+      <div class="sidebar-footer">
+        <div>1 cửa hàng • Bãi đỗ BAI01</div>
+        <div style="margin-top:4px">Kho dữ liệu: <strong>D1–D15 (LocalStorage)</strong></div>
+      </div>
+    </aside>
+
+    <div class="main-wrap">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" id="menuBtn" class="menu-btn" aria-label="Mở menu điều hướng"></button>
+          <h1 id="pageTitle" class="page-title">Vận hành RCMS</h1>
+        </div>
+
+        <div class="topbar-right">
+          <div class="role-switcher">
+            <label for="roleSelect">Vai trò:</label>
+            <select id="roleSelect" aria-label="Chọn vai trò thao tác">
+              <option value="KH">Khách hàng (Trang chủ)</option>
+              <option value="NV">Nhân viên quầy/bãi (NV)</option>
+              <option value="TX">Tài xế (TX)</option>
+              <option value="QL">Quản lí (QL)</option>
+              <option value="BPKT">Bộ phận kỹ thuật (BPKT)</option>
+              <option value="CTT">Cổng thanh toán (CTT)</option>
+            </select>
+          </div>
+
+          <div id="actorPickerWrap" class="role-switcher">
+            <label for="actorSelect">Tài khoản:</label>
+            <select id="actorSelect" aria-label="Chọn hồ sơ hoạt động"></select>
+          </div>
+
+          <span id="opsUserPill" class="user-session-pill" style="display:none"></span>
+          <button type="button" id="opsLogoutBtn" class="btn btn-sm" style="display:none" title="Đăng xuất tài khoản">Đăng xuất</button>
+
+          <button type="button" id="notifBtn" class="icon-btn" aria-label="Xem thông báo">
+            <span id="notifIcon"></span>
+            <span id="notifBadge" class="dot-count" style="display:none">0</span>
+          </button>
+        </div>
+      </header>
+
+      <main id="opsContent" class="content" tabindex="-1"></main>
+    </div>
+  </div>
+
+  <!-- PUBLIC STOREFRONT MAIN + FOOTER -->
+  <main id="pubContent" class="pub-main" tabindex="-1"></main>
+
+  <footer id="pubFooter" class="pub-footer">
+    <div class="pub-container pub-footer-grid">
+      <div>
+        <h4>DOANH NGHIỆP CHO THUÊ Ô TÔ RCMS</h4>
+        <p><strong>Trụ sở &amp; Bãi đỗ BAI01:</strong> Số 02 Võ Oanh, Phường 25, Quận Bình Thạnh, TP.HCM</p>
+        <p><strong>Hotline hỗ trợ (mô phỏng):</strong> 1900 6868 • Hoạt động 24/7</p>
+        <p style="opacity:0.85;font-size:12px">Sản phẩm web demo phục vụ môn học Phân tích Thiết kế Hệ thống &amp; Quản trị Doanh nghiệp CNTT.</p>
+      </div>
+      <div>
+        <h4>DỊCH VỤ CHO THUÊ</h4>
+        <ul class="pub-footer-list">
+          <li><button type="button" class="footer-link-btn" data-pub-view="cust_catalog" data-pub-tab="self">Thuê xe tự lái (nhận &amp; trả tại bãi)</button></li>
+          <li><button type="button" class="footer-link-btn" data-pub-view="cust_catalog" data-pub-tab="driver">Thuê xe có tài xế công ty</button></li>
+          <li><button type="button" class="footer-link-btn" data-pub-view="cust_catalog" data-pub-tab="ev">Thuê xe điện VinFast</button></li>
+          <li><button type="button" class="footer-link-btn" data-pub-view="cust_bookings">Tra cứu phiếu đặt &amp; hợp đồng</button></li>
+        </ul>
+      </div>
+      <div>
+        <h4>CHÍNH SÁCH NGHIỆP VỤ</h4>
+        <ul class="pub-footer-list">
+          <li>Chốt giá &amp; tiền cọc tại phiếu đặt (BR-04, BR-10)</li>
+          <li>Hủy sớm mốc 24h hoàn đủ cọc &amp; voucher (BR-06)</li>
+          <li>Hệ thống điểm uy tín 0–100 &amp; Hạng VIP -10% (BR-15..19)</li>
+          <li>Bảo trì định kỳ &amp; minh bạch phạt nguội CSGT (BR-18)</li>
+        </ul>
+      </div>
+      <div>
+        <h4>CỔNG VẬN HÀNH 6 TÁC NHÂN</h4>
+        <div class="footer-role-grid">
+          <button type="button" class="footer-role-btn" data-footer-role="NV">Nhân viên quầy/bãi</button>
+          <button type="button" class="footer-role-btn" data-footer-role="TX">Cổng Tài xế</button>
+          <button type="button" class="footer-role-btn" data-footer-role="QL">Quản lí &amp; Báo cáo</button>
+          <button type="button" class="footer-role-btn" data-footer-role="BPKT">Bộ phận kỹ thuật</button>
+          <button type="button" class="footer-role-btn" data-footer-role="CTT">Cổng thanh toán</button>
+        </div>
+      </div>
+    </div>
+    <div class="pub-copyright">
+      <div class="pub-container">Copyright &copy; 2026 RCMS – Rental Car Management System • Xây dựng đầy đủ 7 phân hệ &amp; 15 kho dữ liệu D1–D15.</div>
+    </div>
+  </footer>
+
+  <!-- Native HTML5 Modal Dialog -->
+  <dialog id="vfDialog" class="vf-dialog" aria-labelledby="vfDialogTitle">
+    <div class="dialog-head">
+      <h3 id="vfDialogTitle">Hộp thoại</h3>
+      <button type="button" id="vfDialogClose" class="icon-btn" aria-label="Đóng hộp thoại"></button>
+    </div>
+    <div id="vfDialogBody" class="dialog-body"></div>
+    <div id="vfDialogFoot" class="dialog-foot"></div>
+  </dialog>
+
+  <div id="toastStack" class="toast-stack" aria-live="polite"></div>
+
+  <script src="vendor/sql-wasm.js"></script>
+  <script src="js/icons.js"></script>
+  <script src="js/seed.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/auth-sqlite.js"></script>
+  <script src="js/engine.js"></script>
+  <script src="js/views-customer.js"></script>
+  <script src="js/views-ops.js"></script>
+  <script src="js/views-manager.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
