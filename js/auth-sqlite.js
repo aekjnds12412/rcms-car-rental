@@ -327,7 +327,7 @@
       const exists = checkStmt.step();
       checkStmt.free();
       if (exists) {
-        return { ok: false, error: `Tên đăng nhập "${username}" đã tồn tại trong SQLite.` };
+        return { ok: false, error: `Tên đăng nhập "${username}" đã được sử dụng. Vui lòng chọn tên khác.` };
       }
       const now = new Date().toISOString().slice(0, 19);
       const pwHash = hashPassword(password);
@@ -380,7 +380,7 @@
       }
       stmt.free();
       if (!user) {
-        return { ok: false, error: 'Sai tên đăng nhập/SĐT hoặc mật khẩu trong CSDL SQLite.' };
+        return { ok: false, error: 'Sai tên đăng nhập/SĐT hoặc mật khẩu.' };
       }
     } else {
       const pwHash = hashPassword(password);

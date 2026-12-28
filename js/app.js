@@ -255,40 +255,62 @@
   function renderAuthGate() {
     const gate = document.getElementById('authGate');
     const tab = VF.ui.authTab || 'login';
-    const userCount = (VF.auth && VF.auth.usersCache.length) || 0;
-    const modeLabel = VF.auth ? VF.auth.getModeLabel() : 'SQLite 3';
 
     gate.innerHTML = `
       <div class="auth-shell">
         <div class="auth-brand-panel">
-          <div class="auth-logo-row">
-            <span class="auth-logo-mark">${VF.icon('car', 24)}</span>
-            <div>
-              <div class="auth-logo-title">RCMS</div>
-              <div class="auth-logo-sub">RENTAL CAR MANAGEMENT SYSTEM</div>
+          <div class="auth-brand-top">
+            <div class="auth-logo-row">
+              <span class="auth-logo-mark">${VF.icon('car', 24)}</span>
+              <div>
+                <div class="auth-logo-title">RCMS</div>
+                <div class="auth-logo-sub">RENTAL CAR MANAGEMENT SYSTEM</div>
+              </div>
             </div>
+
+            <div class="auth-kicker">DỊCH VỤ CHO THUÊ Ô TÔ CHUYÊN NGHIỆP</div>
+            <h1>Hành trình trọn vẹn cùng dịch vụ cho thuê ô tô RCMS</h1>
+            <p class="auth-lead">
+              Đặt xe tự lái hoặc có tài xế chỉ trong vài bước. Đội xe đời mới kiểm định định kỳ, nhận xe linh hoạt tại TP.HCM và thanh toán chuyển khoản VietQR nhanh chóng.
+            </p>
+
+            <ul class="auth-feature-list">
+              <li>
+                <span class="auth-feat-icon">${VF.icon('car', 16)}</span>
+                <div>
+                  <strong>Đội xe 12 dòng đời mới</strong>
+                  <span>Sedan, SUV 7 chỗ, MPV thương gia &amp; xe điện VinFast</span>
+                </div>
+              </li>
+              <li>
+                <span class="auth-feat-icon">${VF.icon('shield', 16)}</span>
+                <div>
+                  <strong>Giá thuê &amp; đặt cọc minh bạch</strong>
+                  <span>Chốt giá rõ ràng không phí ẩn, hỗ trợ hoàn cọc linh hoạt</span>
+                </div>
+              </li>
+              <li>
+                <span class="auth-feat-icon">${VF.icon('card', 16)}</span>
+                <div>
+                  <strong>Thanh toán VietQR tức thì</strong>
+                  <span>Quét mã MB Bank tiện lợi, xác nhận giữ xe nhanh chóng</span>
+                </div>
+              </li>
+            </ul>
           </div>
 
-          <h1>Hệ thống Quản lí Cho thuê Ô tô Trực tuyến</h1>
-          <p class="auth-lead">
-            Đăng nhập hoặc đăng ký tài khoản để đặt xe tự lái, xe có tài xế, thanh toán cọc qua <strong>VietQR MB Bank</strong> và trải nghiệm đầy đủ 7 phân hệ vận hành D1–D15.
-          </p>
-
-          <ul class="auth-feature-list">
-            <li>${VF.icon('check', 16)} <span>12 dòng xe đời mới với ảnh thực tế &amp; bãi xe trung tâm BAI01</span></li>
-            <li>${VF.icon('database', 16)} <span>Lưu tài khoản &amp; mật khẩu bằng <strong>SQLite 3</strong> (${userCount} tài khoản)</span></li>
-            <li>${VF.icon('card', 16)} <span>Quét mã <strong>VietQR MB Bank</strong> xác nhận cọc &amp; hóa đơn nhanh</span></li>
-            <li>${VF.icon('shield', 16)} <span>Đầy đủ 6 vai trò: Khách hàng, Nhân viên, Tài xế, Quản lí, Kỹ thuật, Cổng TT</span></li>
-          </ul>
-
-          <div class="auth-db-box">
-            <div>
-              <div class="auth-db-kicker">CƠ SỞ DỮ LIỆU XÁC THỰC</div>
-              <div class="auth-db-mode">${VF.esc(modeLabel)}</div>
+          <div class="auth-stat-strip">
+            <div class="auth-stat-item">
+              <strong>12+</strong>
+              <span>Dòng xe đời mới</span>
             </div>
-            <div class="auth-db-actions">
-              <button type="button" id="authInspectDbBtn" class="auth-db-btn">${VF.icon('database', 14)} Xem bảng SQLite</button>
-              <button type="button" id="authDownloadDbBtn" class="auth-db-btn">${VF.icon('download', 14)} Tải .db</button>
+            <div class="auth-stat-item">
+              <strong>24/7</strong>
+              <span>Hỗ trợ đặt xe</span>
+            </div>
+            <div class="auth-stat-item">
+              <strong>TP.HCM</strong>
+              <span>Nhận xe linh hoạt</span>
             </div>
           </div>
         </div>
@@ -296,92 +318,91 @@
         <div class="auth-card">
           <div class="auth-tabs" role="tablist">
             <button type="button" role="tab" aria-selected="${tab === 'login'}" class="auth-tab ${tab === 'login' ? 'active' : ''}" data-auth-tab="login">Đăng nhập</button>
-            <button type="button" role="tab" aria-selected="${tab === 'register'}" class="auth-tab ${tab === 'register' ? 'active' : ''}" data-auth-tab="register">Đăng ký tài khoản</button>
+            <button type="button" role="tab" aria-selected="${tab === 'register'}" class="auth-tab ${tab === 'register' ? 'active' : ''}" data-auth-tab="register">Đăng ký</button>
           </div>
 
           ${tab === 'login' ? `
             <form id="authLoginForm" class="auth-form" novalidate>
               <div class="auth-form-head">
-                <h2>Chào mừng quay lại RCMS</h2>
-                <p>Nhập tài khoản đã đăng ký trong SQLite để truy cập hệ thống.</p>
+                <h2>Chào mừng quay lại</h2>
+                <p>Đăng nhập tài khoản RCMS để đặt xe và quản lí lịch trình của bạn.</p>
               </div>
               <div id="authErrorBox" class="alert-box alert-danger" style="display:none;margin:0"></div>
               <div class="form-field">
-                <label for="authLoginUser">Tên đăng nhập hoặc Số điện thoại *</label>
-                <input id="authLoginUser" name="username" type="text" autocomplete="username" placeholder="Ví dụ: trinh hoặc 0905032633" required>
+                <label for="authLoginUser">Tên đăng nhập hoặc Số điện thoại <span class="req-star">*</span></label>
+                <input id="authLoginUser" name="username" type="text" autocomplete="username" placeholder="Nhập tên đăng nhập hoặc SĐT" required>
               </div>
               <div class="form-field">
-                <label for="authLoginPass">Mật khẩu *</label>
+                <label for="authLoginPass">Mật khẩu <span class="req-star">*</span></label>
                 <div class="pass-input-wrap">
-                  <input id="authLoginPass" name="password" type="password" autocomplete="current-password" placeholder="Nhập mật khẩu" required>
-                  <button type="button" class="pass-toggle-btn" data-toggle-pass="authLoginPass" aria-label="Hiện hoặc ẩn mật khẩu">${VF.icon('eye', 16)}</button>
+                  <input id="authLoginPass" name="password" type="password" autocomplete="current-password" placeholder="Nhập mật khẩu của bạn" required>
+                  <button type="button" class="pass-toggle-btn" data-toggle-pass="authLoginPass" aria-label="Hiện hoặc ẩn mật khẩu">${VF.icon('eye', 17)}</button>
                 </div>
               </div>
-              <label class="auth-remember-row">
-                <input id="authRemember" type="checkbox" checked>
-                <span>Ghi nhớ phiên đăng nhập trên trình duyệt này</span>
-              </label>
-              <button type="submit" id="authLoginSubmit" class="btn btn-primary auth-submit-btn">${VF.icon('lock', 16)} Đăng nhập vào RCMS</button>
-
-              <div class="auth-demo-box">
-                <div class="auth-demo-title">Tài khoản mẫu có sẵn trong SQLite (mật khẩu: <code>123456</code>) – bấm để điền nhanh:</div>
-                <div class="auth-demo-chips">
-                  <button type="button" class="demo-chip" data-fill-user="trinh">Khách hàng (trinh)</button>
-                  <button type="button" class="demo-chip" data-fill-user="nhanvien">Nhân viên (nhanvien)</button>
-                  <button type="button" class="demo-chip" data-fill-user="quanli">Quản lí (quanli)</button>
-                  <button type="button" class="demo-chip" data-fill-user="taixe">Tài xế (taixe)</button>
-                  <button type="button" class="demo-chip" data-fill-user="kythuat">Kỹ thuật (kythuat)</button>
-                  <button type="button" class="demo-chip" data-fill-user="thanhtoan">Cổng TT (thanhtoan)</button>
-                </div>
+              <div class="auth-meta-row">
+                <label class="auth-remember-row">
+                  <input id="authRemember" type="checkbox" checked>
+                  <span>Ghi nhớ đăng nhập</span>
+                </label>
+              </div>
+              <button type="submit" id="authLoginSubmit" class="btn btn-primary auth-submit-btn">${VF.icon('lock', 16)} Đăng nhập</button>
+              <div class="auth-switch-foot">
+                Chưa có tài khoản? <button type="button" class="auth-link-btn" data-auth-tab="register">Đăng ký ngay</button>
               </div>
             </form>
           ` : `
             <form id="authRegisterForm" class="auth-form" novalidate>
               <div class="auth-form-head">
-                <h2>Tạo tài khoản RCMS mới</h2>
-                <p>Thông tin tài khoản &amp; mật khẩu sẽ được lưu trực tiếp vào bảng <code>users</code> của SQLite.</p>
+                <h2>Tạo tài khoản mới</h2>
+                <p>Điền thông tin cá nhân để bắt đầu đặt xe cùng RCMS.</p>
               </div>
               <div id="authErrorBox" class="alert-box alert-danger" style="display:none;margin:0"></div>
               <div class="auth-reg-grid">
                 <div class="form-field">
-                  <label for="regFullName">Họ và tên *</label>
-                  <input id="regFullName" name="full_name" type="text" placeholder="Ví dụ: Nguyễn Văn An" required>
+                  <label for="regFullName">Họ và tên <span class="req-star">*</span></label>
+                  <input id="regFullName" name="full_name" type="text" autocomplete="name" placeholder="Nguyễn Văn An" required>
                 </div>
                 <div class="form-field">
-                  <label for="regUsername">Tên đăng nhập *</label>
-                  <input id="regUsername" name="username" type="text" autocomplete="username" placeholder="Viết liền, ≥ 3 ký tự" required>
+                  <label for="regUsername">Tên đăng nhập <span class="req-star">*</span></label>
+                  <input id="regUsername" name="username" type="text" autocomplete="username" placeholder="Viết liền, tối thiểu 3 ký tự" required>
                 </div>
                 <div class="form-field">
-                  <label for="regPhone">Số điện thoại *</label>
-                  <input id="regPhone" name="phone" type="tel" placeholder="Ví dụ: 0912345678" required>
+                  <label for="regPhone">Số điện thoại <span class="req-star">*</span></label>
+                  <input id="regPhone" name="phone" type="tel" autocomplete="tel" placeholder="0912345678" required>
                 </div>
                 <div class="form-field">
                   <label for="regEmail">Email</label>
-                  <input id="regEmail" name="email" type="email" placeholder="ten@email.com">
+                  <input id="regEmail" name="email" type="email" autocomplete="email" placeholder="ten@email.com">
                 </div>
                 <div class="form-field">
-                  <label for="regPass">Mật khẩu (≥ 6 ký tự) *</label>
+                  <label for="regPass">Mật khẩu <span class="req-star">*</span></label>
                   <div class="pass-input-wrap">
-                    <input id="regPass" name="password" type="password" autocomplete="new-password" placeholder="Ít nhất 6 ký tự" required>
-                    <button type="button" class="pass-toggle-btn" data-toggle-pass="regPass" aria-label="Hiện hoặc ẩn mật khẩu">${VF.icon('eye', 16)}</button>
+                    <input id="regPass" name="password" type="password" autocomplete="new-password" placeholder="Tối thiểu 6 ký tự" required>
+                    <button type="button" class="pass-toggle-btn" data-toggle-pass="regPass" aria-label="Hiện hoặc ẩn mật khẩu">${VF.icon('eye', 17)}</button>
                   </div>
                 </div>
                 <div class="form-field">
-                  <label for="regPassConfirm">Nhập lại mật khẩu *</label>
-                  <input id="regPassConfirm" name="password_confirm" type="password" autocomplete="new-password" placeholder="Nhập lại mật khẩu" required>
+                  <label for="regPassConfirm">Nhập lại mật khẩu <span class="req-star">*</span></label>
+                  <div class="pass-input-wrap">
+                    <input id="regPassConfirm" name="password_confirm" type="password" autocomplete="new-password" placeholder="Nhập lại mật khẩu" required>
+                    <button type="button" class="pass-toggle-btn" data-toggle-pass="regPassConfirm" aria-label="Hiện hoặc ẩn mật khẩu">${VF.icon('eye', 17)}</button>
+                  </div>
                 </div>
                 <div class="form-field full">
                   <label for="regRole">Loại tài khoản</label>
                   <select id="regRole" name="role">
-                    <option value="KH" selected>Khách hàng thuê xe (KH)</option>
-                    <option value="NV">Nhân viên quầy / bãi (NV)</option>
-                    <option value="TX">Tài xế công ty (TX)</option>
-                    <option value="QL">Quản lí điều hành (QL)</option>
-                    <option value="BPKT">Bộ phận kỹ thuật (BPKT)</option>
+                    <option value="KH" selected>Khách hàng thuê xe</option>
+                    <option value="NV">Nhân viên quầy / bãi</option>
+                    <option value="TX">Tài xế</option>
+                    <option value="QL">Quản lí</option>
+                    <option value="BPKT">Kỹ thuật bảo trì</option>
                   </select>
                 </div>
               </div>
-              <button type="submit" id="authRegisterSubmit" class="btn btn-primary auth-submit-btn">${VF.icon('check', 16)} Đăng ký &amp; Lưu vào SQLite</button>
+              <button type="submit" id="authRegisterSubmit" class="btn btn-primary auth-submit-btn">${VF.icon('check', 16)} Tạo tài khoản</button>
+              <div class="auth-switch-foot">
+                Đã có tài khoản? <button type="button" class="auth-link-btn" data-auth-tab="login">Đăng nhập</button>
+              </div>
             </form>
           `}
         </div>
@@ -398,15 +419,11 @@
     gate.querySelectorAll('[data-toggle-pass]').forEach((btn) => {
       btn.addEventListener('click', () => {
         const inp = document.getElementById(btn.dataset.togglePass);
-        if (inp) inp.type = inp.type === 'password' ? 'text' : 'password';
+        if (inp) {
+          inp.type = inp.type === 'password' ? 'text' : 'password';
+          btn.classList.toggle('is-visible', inp.type === 'text');
+        }
       });
-    });
-
-    const inspectBtn = gate.querySelector('#authInspectDbBtn');
-    if (inspectBtn) inspectBtn.addEventListener('click', openSqliteInspectorModal);
-    const dlBtn = gate.querySelector('#authDownloadDbBtn');
-    if (dlBtn) dlBtn.addEventListener('click', () => {
-      if (VF.auth && VF.auth.downloadSqliteFile()) VF.toast('Đã tải file cơ sở dữ liệu SQLite (rcms_auth.db).', 'ok');
     });
 
     const showErr = (msg) => {
@@ -419,14 +436,6 @@
 
     const loginForm = gate.querySelector('#authLoginForm');
     if (loginForm) {
-      gate.querySelectorAll('[data-fill-user]').forEach((chip) => {
-        chip.addEventListener('click', () => {
-          gate.querySelector('#authLoginUser').value = chip.dataset.fillUser;
-          gate.querySelector('#authLoginPass').value = '123456';
-          gate.querySelector('#authLoginUser').focus();
-        });
-      });
-
       loginForm.addEventListener('submit', async (e) => {
         e.preventDefault();
         const u = gate.querySelector('#authLoginUser').value;
@@ -435,7 +444,7 @@
         const res = await VF.auth.login(u, p, rem);
         if (!res.ok) return showErr(res.error);
         applyAuthenticatedUser(res.user);
-        VF.toast(`Xin chào ${res.user.full_name} (${res.user.username})!`, 'ok');
+        VF.toast(`Xin chào ${res.user.full_name}!`, 'ok');
       });
     }
 
@@ -458,7 +467,7 @@
         if (!res.ok) return showErr(res.error);
         VF.auth.setSession(res.user, true);
         applyAuthenticatedUser(res.user);
-        VF.toast(`Đăng ký thành công! Đã lưu tài khoản "${res.user.username}" vào SQLite.`, 'ok');
+        VF.toast(`Đăng ký thành công! Chào mừng ${res.user.full_name} đến với RCMS.`, 'ok');
       });
     }
   }

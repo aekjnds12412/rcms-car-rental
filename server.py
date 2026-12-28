@@ -175,7 +175,7 @@ class RCMSHandler(SimpleHTTPRequestHandler):
                 ).fetchone()
                 self._send_json(201, {"ok": True, "user": dict(row)})
             except sqlite3.IntegrityError:
-                self._send_json(409, {"ok": False, "error": f"Tên đăng nhập '{username}' đã tồn tại trong SQLite."})
+                self._send_json(409, {"ok": False, "error": f"Tên đăng nhập '{username}' đã được sử dụng. Vui lòng chọn tên khác."})
             finally:
                 conn.close()
             return
