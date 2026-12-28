@@ -3,8 +3,8 @@
   'use strict';
   const VF = (global.VF = global.VF || {});
 
-  const DB_STORAGE_KEY = 'rcms_sqlite_auth_db_v1';
-  const SESSION_KEY = 'rcms_auth_session_v1';
+  const DB_STORAGE_KEY = 'rcms_sqlite_auth_db_v2';
+  const SESSION_KEY = 'rcms_auth_session_v2';
   const SALT = 'rcms_sqlite_v1:';
 
   /* Pure-JS SHA-256 (100% deterministic across HTTP, HTTPS, file:// and matches Python hashlib.sha256) */
@@ -80,12 +80,12 @@
   }
 
   const SEED_USERS = [
-    { username: 'trinh', full_name: 'Nguyễn Trọng Trình', phone: '0905032633', email: 'trinh@rcms.vn', role: 'KH', actor_id: 'KH001' },
-    { username: 'nhanvien', full_name: 'Lê Hoàng Minh', phone: '0908111222', email: 'minh.nv@rcms.vn', role: 'NV', actor_id: 'NV01' },
-    { username: 'quanli', full_name: 'Trần Thịnh', phone: '0908333444', email: 'thinh.ql@rcms.vn', role: 'QL', actor_id: 'NV03' },
-    { username: 'taixe', full_name: 'Phạm Văn Dũng', phone: '0908555666', email: 'dung.tx@rcms.vn', role: 'TX', actor_id: 'TX01' },
-    { username: 'kythuat', full_name: 'Nguyễn Khải', phone: '0908777888', email: 'khai.kt@rcms.vn', role: 'BPKT', actor_id: 'NV04' },
-    { username: 'thanhtoan', full_name: 'Cổng thanh toán VietQR', phone: '19006868', email: 'pay@rcms.vn', role: 'CTT', actor_id: 'CTT' }
+    { username: 'quanli_trinh', full_name: 'Nguyễn Trọng Trình', phone: '0905032633', email: 'trinh.ql@rcms.vn', role: 'QL', actor_id: 'NV03' },
+    { username: 'nhanvien_minh', full_name: 'Lê Hoàng Minh', phone: '0903111222', email: 'minh.nv@rcms.vn', role: 'NV', actor_id: 'NV01' },
+    { username: 'kythuat_khai', full_name: 'Nguyễn Khải', phone: '0903666777', email: 'khai.kt@rcms.vn', role: 'BPKT', actor_id: 'NV04' },
+    { username: 'taixe_thinh', full_name: 'Trần Thịnh', phone: '0909111222', email: 'thinh.tx@rcms.vn', role: 'TX', actor_id: 'TX01' },
+    { username: 'thanhtoan_ky', full_name: 'Văn Kỳ', phone: '0903444555', email: 'ky.ctt@rcms.vn', role: 'CTT', actor_id: 'CTT' },
+    { username: 'khach_toan', full_name: 'Trần Tấn Toàn', phone: '0901234567', email: 'toan.tran@rcms.vn', role: 'KH', actor_id: 'KH001' }
   ];
 
   const auth = {
@@ -138,7 +138,7 @@
     const count = cntRes.length ? cntRes[0].values[0][0] : 0;
     if (count === 0) {
       const now = new Date().toISOString().slice(0, 19);
-      const pwHash = hashPassword('123456');
+      const pwHash = hashPassword('Rcms@2026');
       const stmt = auth.db.prepare(
         'INSERT INTO users (username, password_hash, full_name, phone, email, role, actor_id, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)'
       );
@@ -196,7 +196,7 @@
     } else {
       auth.mode = 'fallback-memory';
       const now = new Date().toISOString().slice(0, 19);
-      const pwHash = hashPassword('123456');
+      const pwHash = hashPassword('Rcms@2026');
       auth.usersCache = SEED_USERS.map((u, idx) => Object.assign({ id: idx + 1, password_hash: pwHash, created_at: now }, u));
     }
     auth.ready = true;
@@ -260,7 +260,8 @@
     const fullName = String(payload.full_name || '').trim();
     const phone = String(payload.phone || '').trim();
     const email = String(payload.email || '').trim();
-    const role = String(payload.role || 'KH').trim().toUpperCase() || 'KH';
+    // Public registration is strictly restricted to Customer (KH) accounts
+    const role = 'KH';
 
     if (!fullName) return { ok: false, error: 'Vui lòng nhập họ và tên.' };
     if (username.length < 3 || /\s/.test(username)) {
@@ -268,19 +269,13 @@
     }
     if (password.length < 6) return { ok: false, error: 'Mật khẩu phải có tối thiểu 6 ký tự.' };
 
-    let actorId = '';
-    if (role === 'KH' && VF.state && Array.isArray(VF.state.d4_khach_hang)) {
-      actorId = 'KH' + String(VF.state.d4_khach_hang.length + 1).padStart(3, '0');
-    } else if (role === 'NV') {
-      actorId = 'NV01';
-    } else if (role === 'QL') {
-      actorId = 'NV03';
-    } else if (role === 'TX') {
-      actorId = 'TX01';
-    } else if (role === 'BPKT') {
-      actorId = 'NV04';
-    } else if (role === 'CTT') {
-      actorId = 'CTT';
+    let actorId = 'KH005';
+    if (VF.state && Array.isArray(VF.state.d4_khach_hang)) {
+      const maxNum = VF.state.d4_khach_hang.reduce((m, k) => {
+        const n = parseInt(String(k.maKH || '').replace(/\D/g, ''), 10) || 0;
+        return Math.max(m, n);
+      }, 0);
+      actorId = 'KH' + String(maxNum + 1).padStart(3, '0');
     }
 
     if (auth.serverAvailable) {

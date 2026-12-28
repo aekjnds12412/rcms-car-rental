@@ -2,7 +2,7 @@
 (function (global) {
   'use strict';
   const VF = (global.VF = global.VF || {});
-  const STORAGE_KEY = 'rcms_car_rental_v4';
+  const STORAGE_KEY = 'rcms_car_rental_v5';
 
   VF.state = null;
 

@@ -75,38 +75,14 @@
     return 0;
   }
 
-  function populateActorPickers() {
-    const r = VF.ui.role;
-    const opsWrap = document.getElementById('actorPickerWrap');
-    const opsSel = document.getElementById('actorSelect');
-    const pubWrap = document.getElementById('pubActorWrap');
-    const pubSel = document.getElementById('pubActorSelect');
-
-    if (r === 'KH') {
-      const opts = VF.state.d4_khach_hang.map((k) => `<option value="${k.maKH}">${VF.esc(k.hoTen)} (${k.maKH} • ${k.diemUyTin}đ${k.hangKH === 'VIP' ? ' • VIP' : ''}${k.trangThai === 'Cấm thuê' ? ' • Cấm' : ''})</option>`).join('');
-      if (!VF.state.d4_khach_hang.some((k) => k.maKH === VF.ui.activeActorId)) VF.ui.activeActorId = VF.state.d4_khach_hang[0].maKH;
-      pubWrap.style.display = 'flex';
-      pubSel.innerHTML = opts;
-      pubSel.value = VF.ui.activeActorId;
-      opsWrap.style.display = 'flex';
-      opsSel.innerHTML = opts;
-      opsSel.value = VF.ui.activeActorId;
-    } else if (r === 'NV') {
-      const opts = VF.state.d6_nhan_vien.map((n) => `<option value="${n.maNV}">${VF.esc(n.hoTen)} (${n.maNV})</option>`).join('');
-      if (!VF.state.d6_nhan_vien.some((n) => n.maNV === VF.ui.activeActorId)) VF.ui.activeActorId = VF.state.d6_nhan_vien[0].maNV;
-      opsWrap.style.display = 'flex';
-      opsSel.innerHTML = opts;
-      opsSel.value = VF.ui.activeActorId;
-    } else if (r === 'TX') {
-      const opts = VF.state.d12_tai_xe.map((t) => `<option value="${t.maTaiXe}">${VF.esc(t.hoTen)} (${t.maTaiXe} • ${t.diemUyTin}đ)</option>`).join('');
-      if (!VF.state.d12_tai_xe.some((t) => t.maTaiXe === VF.ui.activeActorId)) VF.ui.activeActorId = VF.state.d12_tai_xe[0].maTaiXe;
-      opsWrap.style.display = 'flex';
-      opsSel.innerHTML = opts;
-      opsSel.value = VF.ui.activeActorId;
-    } else {
-      opsWrap.style.display = 'none';
-    }
-  }
+  const ROLE_LABELS = {
+    KH: 'Khách hàng',
+    NV: 'Nhân viên quầy/bãi',
+    TX: 'Tài xế công ty',
+    QL: 'Quản lí vận hành',
+    BPKT: 'Bộ phận kỹ thuật',
+    CTT: 'Cổng thanh toán'
+  };
 
   function renderSidebar() {
     const items = ROLE_MENUS[VF.ui.role] || [];
@@ -127,21 +103,6 @@
         </button>
       `;
     }
-    html += `
-      <div class="nav-group-label" style="margin-top:12px">Chuyển nhanh vai trò</div>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:0 4px">
-        ${[
-          ['KH', 'Trang chủ KH'],
-          ['NV', 'Nhân viên'],
-          ['TX', 'Tài xế'],
-          ['QL', 'Quản lí'],
-          ['BPKT', 'Kỹ thuật'],
-          ['CTT', 'Cổng TT']
-        ].map(([code, name]) => `
-          <button type="button" class="btn btn-sm ${VF.ui.role === code ? 'btn-soft' : ''}" data-quick-role="${code}" style="justify-content:center">${name}</button>
-        `).join('')}
-      </div>
-    `;
     nav.innerHTML = html;
 
     nav.querySelectorAll('[data-nav-view]').forEach((b) => {
@@ -149,12 +110,6 @@
         VF.ui.view = b.dataset.navView;
         closeMobileDrawer();
         VF.render();
-      });
-    });
-    nav.querySelectorAll('[data-quick-role]').forEach((b) => {
-      b.addEventListener('click', () => {
-        VF.switchRole(b.dataset.quickRole);
-        closeMobileDrawer();
       });
     });
   }
@@ -199,12 +154,14 @@
   }
 
   VF.switchRole = function (newRole) {
-    VF.ui.role = newRole;
-    document.getElementById('roleSelect').value = newRole;
-    document.getElementById('pubRoleSelect').value = newRole;
-    const menu = ROLE_MENUS[newRole] || [];
+    const session = VF.auth ? VF.auth.getSession() : null;
+    if (!session || newRole !== session.role) {
+      VF.toast('Bạn không có quyền truy cập phân hệ của vai trò khác. Vui lòng đăng xuất và đăng nhập bằng đúng tài khoản.', 'warn');
+      return;
+    }
+    VF.ui.role = session.role;
+    const menu = ROLE_MENUS[session.role] || [];
     VF.ui.view = menu[0] ? menu[0].id : 'cust_catalog';
-    populateActorPickers();
     VF.render();
     global.scrollTo({ top: 0, behavior: 'auto' });
   };
@@ -396,16 +353,6 @@
                   </div>
                   <div id="errRegPass2" class="field-error-msg">Vui lòng nhập lại mật khẩu khớp ở trên.</div>
                 </div>
-                <div class="form-field full">
-                  <label for="regRole">Loại tài khoản</label>
-                  <select id="regRole" name="role">
-                    <option value="KH" selected>Khách hàng thuê xe</option>
-                    <option value="NV">Nhân viên quầy / bãi</option>
-                    <option value="TX">Tài xế</option>
-                    <option value="QL">Quản lí</option>
-                    <option value="BPKT">Kỹ thuật bảo trì</option>
-                  </select>
-                </div>
               </div>
               <button type="submit" id="authRegisterSubmit" class="btn btn-primary auth-submit-btn">${VF.icon('check', 16)} Tạo tài khoản</button>
               <div class="auth-switch-foot">
@@ -500,7 +447,7 @@
           phone: fd.get('phone'),
           email: fd.get('email'),
           password: pass,
-          role: fd.get('role')
+          role: 'KH'
         });
         if (!res.ok) return showErr(res.error);
         VF.auth.setSession(res.user, true);
@@ -534,13 +481,23 @@
     }
 
     gate.style.display = 'none';
+    // Enforce strict Role-Based Access Control locked to authenticated session
+    VF.ui.role = session.role || 'KH';
+    if (session.actor_id) VF.ui.activeActorId = session.actor_id;
+    const allowedMenu = ROLE_MENUS[VF.ui.role] || ROLE_MENUS.KH;
+    if (!allowedMenu.some((m) => m.id === VF.ui.view)) {
+      VF.ui.view = allowedMenu[0].id;
+    }
+
     const pubUserPill = document.getElementById('pubUserPill');
     const opsUserPill = document.getElementById('opsUserPill');
+    const opsRoleBadge = document.getElementById('opsRoleBadge');
     const pubLogoutBtn = document.getElementById('pubLogoutBtn');
     const opsLogoutBtn = document.getElementById('opsLogoutBtn');
     const labelText = `${session.full_name} (@${session.username})`;
     if (pubUserPill) { pubUserPill.textContent = labelText; pubUserPill.style.display = 'inline-flex'; }
     if (opsUserPill) { opsUserPill.textContent = labelText; opsUserPill.style.display = 'inline-flex'; }
+    if (opsRoleBadge) { opsRoleBadge.textContent = ROLE_LABELS[VF.ui.role] || VF.ui.role; opsRoleBadge.style.display = 'inline-flex'; }
     if (pubLogoutBtn) pubLogoutBtn.style.display = 'inline-flex';
     if (opsLogoutBtn) opsLogoutBtn.style.display = 'inline-flex';
 
@@ -550,10 +507,6 @@
     document.getElementById('pubFooter').style.display = isPublic ? '' : 'none';
     document.getElementById('opsShell').style.display = isPublic ? 'none' : 'flex';
 
-    document.getElementById('roleSelect').value = VF.ui.role;
-    document.getElementById('pubRoleSelect').value = VF.ui.role;
-
-    populateActorPickers();
     updateNotificationBadges();
 
     if (isPublic) {
@@ -582,8 +535,9 @@
     }
   };
 
-  VF.openDialog = function (title, bodyHtml, footHtml) {
+  VF.openDialog = function (title, bodyHtml, footHtml, options) {
     const dlg = document.getElementById('vfDialog');
+    dlg.classList.toggle('vf-dialog-wide', Boolean(options && options.wide));
     document.getElementById('vfDialogTitle').textContent = title;
     document.getElementById('vfDialogBody').innerHTML = bodyHtml;
     document.getElementById('vfDialogFoot').innerHTML = footHtml || '';
@@ -637,8 +591,10 @@
     };
     const pubOut = document.getElementById('pubLogoutBtn');
     const opsOut = document.getElementById('opsLogoutBtn');
+    const footOut = document.getElementById('footerLogoutBtn');
     if (pubOut) pubOut.addEventListener('click', doLogout);
     if (opsOut) opsOut.addEventListener('click', doLogout);
+    if (footOut) footOut.addEventListener('click', doLogout);
 
     document.getElementById('vfDialogClose').addEventListener('click', VF.closeDialog);
     const vfDlg = document.getElementById('vfDialog');
@@ -661,14 +617,8 @@
     });
     document.getElementById('sidebarScrim').addEventListener('click', closeMobileDrawer);
 
-    document.getElementById('roleSelect').addEventListener('change', (e) => VF.switchRole(e.target.value));
-    document.getElementById('pubRoleSelect').addEventListener('change', (e) => VF.switchRole(e.target.value));
-    document.getElementById('actorSelect').addEventListener('change', (e) => { VF.ui.activeActorId = e.target.value; VF.render(); });
-    document.getElementById('pubActorSelect').addEventListener('change', (e) => { VF.ui.activeActorId = e.target.value; VF.render(); });
-
     document.getElementById('notifBtn').addEventListener('click', openNotificationsModal);
     document.getElementById('pubNotifBtn').addEventListener('click', openNotificationsModal);
-    document.getElementById('pubSwitchOpsBtn').addEventListener('click', () => VF.switchRole('NV'));
     document.getElementById('pubLogoLink').addEventListener('click', (e) => {
       e.preventDefault();
       VF.ui.view = 'cust_catalog';
@@ -688,10 +638,6 @@
         VF.render();
         global.scrollTo({ top: 0, behavior: 'smooth' });
       });
-    });
-
-    document.querySelectorAll('[data-footer-role]').forEach((btn) => {
-      btn.addEventListener('click', () => VF.switchRole(btn.dataset.footerRole));
     });
 
     VF.render();

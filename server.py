@@ -48,14 +48,14 @@ def init_db() -> None:
         cur = conn.execute("SELECT COUNT(*) AS cnt FROM users")
         if cur.fetchone()["cnt"] == 0:
             now = datetime.now().isoformat(timespec="seconds")
-            default_hash = hash_password("123456")
+            default_hash = hash_password("Rcms@2026")
             seed_users = [
-                ("trinh", default_hash, "Nguyễn Trọng Trình", "0905032633", "trinh@rcms.vn", "KH", "KH001", now),
-                ("nhanvien", default_hash, "Lê Hoàng Minh", "0908111222", "minh.nv@rcms.vn", "NV", "NV01", now),
-                ("quanli", default_hash, "Trần Thịnh", "0908333444", "thinh.ql@rcms.vn", "QL", "NV03", now),
-                ("taixe", default_hash, "Phạm Văn Dũng", "0908555666", "dung.tx@rcms.vn", "TX", "TX01", now),
-                ("kythuat", default_hash, "Nguyễn Khải", "0908777888", "khai.kt@rcms.vn", "BPKT", "NV04", now),
-                ("thanhtoan", default_hash, "Cổng thanh toán VietQR", "19006868", "pay@rcms.vn", "CTT", "CTT", now),
+                ("quanli_trinh", default_hash, "Nguyễn Trọng Trình", "0905032633", "trinh.ql@rcms.vn", "QL", "NV03", now),
+                ("nhanvien_minh", default_hash, "Lê Hoàng Minh", "0903111222", "minh.nv@rcms.vn", "NV", "NV01", now),
+                ("kythuat_khai", default_hash, "Nguyễn Khải", "0903666777", "khai.kt@rcms.vn", "BPKT", "NV04", now),
+                ("taixe_thinh", default_hash, "Trần Thịnh", "0909111222", "thinh.tx@rcms.vn", "TX", "TX01", now),
+                ("thanhtoan_ky", default_hash, "Văn Kỳ", "0903444555", "ky.ctt@rcms.vn", "CTT", "CTT", now),
+                ("khach_toan", default_hash, "Trần Tấn Toàn", "0901234567", "toan.tran@rcms.vn", "KH", "KH001", now),
             ]
             conn.executemany(
                 """
@@ -142,11 +142,9 @@ class RCMSHandler(SimpleHTTPRequestHandler):
             full_name = str(body.get("full_name", "")).strip()
             phone = str(body.get("phone", "")).strip()
             email = str(body.get("email", "")).strip()
-            role = str(body.get("role", "KH")).strip().upper() or "KH"
+            # Public registration always creates a standard customer account (KH)
+            role = "KH"
             actor_id = str(body.get("actor_id", "")).strip()
-
-            if role not in ("KH", "NV", "TX", "QL", "BPKT", "CTT"):
-                role = "KH"
             if len(username) < 3 or " " in username:
                 self._send_json(400, {"ok": False, "error": "Tên đăng nhập phải từ 3 ký tự trở lên và không có dấu cách."})
                 return

@@ -286,14 +286,14 @@
           maHDLienQuan: 'HD002'
         }
       ],
-      /* D4 - Khách hàng (đủ các kịch bản BR-01, BR-16, BR-19) */
+      /* D4 - Khách hàng (lịch sử giao dịch mẫu cho quầy/báo cáo; KH001 gắn tài khoản khach_toan) */
       d4_khach_hang: [
         {
           maKH: 'KH001',
-          hoTen: 'Nguyễn Trọng Trình',
+          hoTen: 'Trần Tấn Toàn',
           ngaySinh: '2003-08-14',
           sdt: '0901234567',
-          email: 'trinh.nguyen@rcms.demo',
+          email: 'toan.tran@rcms.vn',
           soCCCD: '079203001234',
           soGPLX: '790123456789',
           diemUyTin: 100,
@@ -302,11 +302,11 @@
         },
         {
           maKH: 'KH002',
-          hoTen: 'Lê Hoàng Minh',
-          ngaySinh: '2002-04-20',
+          hoTen: 'Nguyễn Minh Quân',
+          ngaySinh: '2000-04-20',
           sdt: '0912345678',
-          email: 'minh.le@rcms.demo',
-          soCCCD: '079202004567',
+          email: 'quan.nguyen@rcms.vn',
+          soCCCD: '079200004567',
           soGPLX: '790234567890',
           diemUyTin: 85,
           hangKH: 'Thường',
@@ -317,7 +317,7 @@
           hoTen: 'Phạm Quỳnh Anh',
           ngaySinh: '1997-11-05',
           sdt: '0938765432',
-          email: 'quynhanh.pham@rcms.demo',
+          email: 'quynhanh.pham@rcms.vn',
           soCCCD: '079197008899',
           soGPLX: '',
           diemUyTin: 95,
@@ -329,34 +329,22 @@
           hoTen: 'Trần Gia Bảo',
           ngaySinh: '1999-02-11',
           sdt: '0987654321',
-          email: 'giabao.tran@rcms.demo',
+          email: 'giabao.tran@rcms.vn',
           soCCCD: '079199006655',
           soGPLX: '790998877665',
-          diemUyTin: 40,
+          diemUyTin: 45,
           hangKH: 'Thường',
           trangThai: 'Bình thường'
-        },
-        {
-          maKH: 'KH005',
-          hoTen: 'Đỗ Văn Hùng',
-          ngaySinh: '1994-07-30',
-          sdt: '0977112233',
-          email: 'vanhung.do@rcms.demo',
-          soCCCD: '079194003344',
-          soGPLX: '790554433221',
-          diemUyTin: 0,
-          hangKH: 'Thường',
-          trangThai: 'Cấm thuê'
         }
       ],
-      /* D12 - Tài xế */
+      /* D12 - Tài xế (TX01 gắn tài khoản taixe_thinh) */
       d12_tai_xe: [
         {
           maTaiXe: 'TX01',
-          hoTen: 'Phạm Minh Tuấn',
-          ngaySinh: '1988-05-12',
+          hoTen: 'Trần Thịnh',
+          ngaySinh: '2003-05-12',
           sdt: '0909111222',
-          soCCCD: '079088001122',
+          soCCCD: '079203001122',
           soGPLX: 'B2-790112233',
           hangGPLX: 'B2',
           donGiaCongNgay: 350000,
@@ -400,12 +388,12 @@
           trangThai: 'Nghỉ việc'
         }
       ],
-      /* D6 - Nhân viên */
+      /* D6 - Nhân viên (NV01: Lê Hoàng Minh, NV03: Nguyễn Trọng Trình - QL, NV04: Nguyễn Khải - BPKT) */
       d6_nhan_vien: [
-        { maNV: 'NV01', hoTen: 'Trần Thịnh', ngaySinh: '2003-03-10', sdt: '0903111222', chucVu: 'Nhân viên quầy giao dịch', luongGio: 45000, trangThai: 'Đang làm' },
-        { maNV: 'NV02', hoTen: 'Nguyễn Khải', ngaySinh: '2003-06-22', sdt: '0903222333', chucVu: 'Nhân viên bãi & giao nhận xe', luongGio: 42000, trangThai: 'Đang làm' },
-        { maNV: 'NV03', hoTen: 'Văn Kỳ', ngaySinh: '2003-10-15', sdt: '0903444555', chucVu: 'Nhân viên điều phối tài xế', luongGio: 45000, trangThai: 'Đang làm' },
-        { maNV: 'NV04', hoTen: 'Trần Tấn Toàn', ngaySinh: '2002-12-01', sdt: '0903666777', chucVu: 'Quản lí vận hành', luongGio: 65000, trangThai: 'Đang làm' }
+        { maNV: 'NV01', hoTen: 'Lê Hoàng Minh', ngaySinh: '2003-03-10', sdt: '0903111222', chucVu: 'Nhân viên quầy giao dịch', luongGio: 45000, trangThai: 'Đang làm' },
+        { maNV: 'NV02', hoTen: 'Phạm Minh Tuấn', ngaySinh: '2001-06-22', sdt: '0903222333', chucVu: 'Nhân viên bãi & giao nhận xe', luongGio: 42000, trangThai: 'Đang làm' },
+        { maNV: 'NV03', hoTen: 'Nguyễn Trọng Trình', ngaySinh: '2003-08-14', sdt: '0905032633', chucVu: 'Quản lí vận hành', luongGio: 65000, trangThai: 'Đang làm' },
+        { maNV: 'NV04', hoTen: 'Nguyễn Khải', ngaySinh: '2003-10-15', sdt: '0903666777', chucVu: 'Kỹ thuật viên bảo trì', luongGio: 48000, trangThai: 'Đang làm' }
       ],
       /* D14 - Phân ca (khóa ghép maNV + ngayLam) */
       d14_phan_ca: [

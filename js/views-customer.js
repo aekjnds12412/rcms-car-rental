@@ -75,24 +75,25 @@
       const isLcpCandidate = typeof idx === 'number' && idx < 2;
       const priorityAttrs = isLcpCandidate ? 'fetchpriority="high"' : 'loading="lazy"';
       return `
-        <div class="car-photo-wrap ${lx.studioImg ? 'studio' : ''}">
+        <button type="button" class="car-photo-wrap car-photo-trigger ${lx.studioImg ? 'studio' : ''}" data-action="open-detail" data-loaixe="${lx.maLoaiXe}" aria-label="Xem chi tiết ${VF.esc(lx.tenLoaiXe)}">
           <img src="${VF.esc(lx.anhXe)}" alt="${VF.esc(lx.tenLoaiXe)}" width="960" height="540" ${priorityAttrs}>
           ${lx.badgeTag ? `<span class="car-hot-badge ${lx.nhienLieu === 'Điện' ? 'ev' : lx.badgeTag === 'VIP' ? 'vip' : ''}">${VF.esc(lx.badgeTag)}</span>` : ''}
+          <span class="car-detail-hover-pill">Xem chi tiết</span>
           <div class="car-star-bar">
             <span class="stars-gold" aria-label="Đánh giá 5 sao">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
             <span>${VF.esc(lx.nhienLieu)} • ${lx.soCho} chỗ</span>
           </div>
-        </div>
+        </button>
       `;
     }
     return `
-      <div class="car-photo-wrap studio">
+      <button type="button" class="car-photo-wrap car-photo-trigger studio" data-action="open-detail" data-loaixe="${lx.maLoaiXe}" aria-label="Xem chi tiết ${VF.esc(lx.tenLoaiXe)}">
         ${VF.carIllustration(lx.hinhStyle, lx.nhienLieu, '#334155')}
         <div class="car-star-bar">
           <span class="stars-gold">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
           <span>${VF.esc(lx.nhienLieu)} • ${lx.soCho} chỗ</span>
         </div>
-      </div>
+      </button>
     `;
   }
 
@@ -122,48 +123,74 @@
 
     let alertHtml = '';
     if (kh.trangThai === 'Cấm thuê') {
-      alertHtml = `<div class="alert-box alert-danger"><strong>Hồ sơ đang bị Cấm thuê (0 điểm uy tín – BR-01, BR-16):</strong> Tài khoản này không thể đặt xe cả hình thức tự lái và có tài xế. Hãy chuyển sang khách hàng khác ở thanh trên cùng để thử đặt xe.</div>`;
+      alertHtml = `<div class="alert-box alert-danger"><strong>Hồ sơ đang bị tạm khóa đặt xe (0 điểm uy tín):</strong> Vui lòng liên hệ nhân viên quầy RCMS (1900 6868) để được hỗ trợ.</div>`;
     } else if (surchargeRate > 0) {
-      alertHtml = `<div class="alert-box alert-warn"><strong>Thông báo điểm uy tín (BR-16):</strong> Điểm hiện tại của bạn là <strong>${kh.diemUyTin}/100</strong>, đơn đặt mới áp dụng phụ thu <strong>+${Math.round(surchargeRate * 100)}%</strong> trên tiền thuê.</div>`;
+      alertHtml = `<div class="alert-box alert-warn"><strong>Thông báo điểm uy tín:</strong> Điểm hiện tại của bạn là <strong>${kh.diemUyTin}/100</strong>, đơn đặt mới áp dụng phụ thu <strong>+${Math.round(surchargeRate * 100)}%</strong> trên tiền thuê.</div>`;
     } else if (!kh.soGPLX) {
-      alertHtml = `<div class="alert-box alert-info"><strong>Thông tin GPLX (BR-01):</strong> Hồ sơ chưa có Số GPLX – bạn có thể đặt hình thức <strong>Có tài xế</strong>, hoặc bổ sung GPLX ở mục <em>Hồ sơ &amp; VIP</em> để thuê tự lái.</div>`;
+      alertHtml = `<div class="alert-box alert-info"><strong>Mẹo đặt xe tự lái:</strong> Hồ sơ chưa cập nhật Số GPLX – bạn có thể đặt hình thức <strong>Có tài xế</strong> ngay, hoặc bổ sung GPLX ở mục <em>Hồ sơ &amp; VIP</em> để thuê tự lái.</div>`;
     }
 
     container.innerHTML = `
-      <!-- Clean Typographic Hero + Overlaid Quick Search Bar (No Banner Illustration) -->
+      <!-- Redesigned Modern Hero + Full-Width Elevated Search Card -->
       <section class="rcms-hero" id="top">
-        <div class="pub-container rcms-hero-body">
-          <div class="rcms-hero-kicker">RCMS • HỆ THỐNG CHO THUÊ Ô TÔ TẬP TRUNG</div>
-          <h1>Vững Vàng – Minh Bạch – Chủ Động Mọi Hành Trình</h1>
-          <p class="rcms-hero-sub">Cung cấp đội xe ô tô 5–7 chỗ đời mới (xăng &amp; điện) cho thuê tự lái và có tài xế tại bãi trung tâm TP.HCM. Chốt giá &amp; tiền cọc công khai, quản lí giao dịch trọn vòng đời.</p>
-          <div class="rcms-trust-pills">
-            <span class="rcms-trust-pill">${VF.icon('shield', 15)} Chốt giá &amp; cọc minh bạch (BR-04)</span>
-            <span class="rcms-trust-pill">${VF.icon('clock', 15)} Hủy sớm mốc 24h hoàn 100% cọc</span>
-            <span class="rcms-trust-pill">${VF.icon('tag', 15)} Tích điểm uy tín &amp; Voucher VIP -10%</span>
+        <div class="pub-container rcms-hero-grid">
+          <div class="rcms-hero-copy">
+            <div class="rcms-hero-kicker">RCMS • CHO THUÊ Ô TÔ TẠI TP.HCM</div>
+            <h1>Thuê xe đời mới — Chủ động mọi hành trình</h1>
+            <p class="rcms-hero-sub">Đội xe 5–7 chỗ xăng &amp; điện VinFast kiểm định định kỳ, phục vụ linh hoạt tự lái hoặc có tài xế. Giá thuê công khai, giao nhận nhanh tại Bình Thạnh.</p>
+            <div class="rcms-trust-pills">
+              <span class="rcms-trust-pill">${VF.icon('shield', 15)} Giá &amp; cọc minh bạch</span>
+              <span class="rcms-trust-pill">${VF.icon('clock', 15)} Hủy sớm 24h hoàn 100% cọc</span>
+              <span class="rcms-trust-pill">${VF.icon('tag', 15)} Ưu đãi thành viên VIP -10%</span>
+            </div>
+          </div>
+
+          <div class="rcms-hero-stats" aria-label="Thông số nổi bật RCMS">
+            <div class="hero-stat-card">
+              <strong class="num">${VF.state.d1_loai_xe.length}</strong>
+              <span>Dòng xe đời mới</span>
+            </div>
+            <div class="hero-stat-card">
+              <strong class="num">${readyCount}/${VF.state.d2_xe.length}</strong>
+              <span>Xe sẵn tại bãi</span>
+            </div>
+            <div class="hero-stat-card">
+              <strong class="num">700K</strong>
+              <span>Giá thuê từ / ngày</span>
+            </div>
+            <div class="hero-stat-card">
+              <strong>VietQR</strong>
+              <span>Cọc nhanh 24/7</span>
+            </div>
           </div>
         </div>
 
         <div class="pub-container rcms-search-wrap">
-          <div class="rcms-search-tabs" role="tablist" aria-label="Loại hình thuê xe">
-            <button type="button" class="rcms-search-tab ${searchTab === 'all' ? 'active' : ''}" data-search-tab="all">${VF.icon('car', 15)} TẤT CẢ XE</button>
-            <button type="button" class="rcms-search-tab ${searchTab === 'self' ? 'active' : ''}" data-search-tab="self">${VF.icon('user', 15)} XE TỰ LÁI</button>
-            <button type="button" class="rcms-search-tab ${searchTab === 'driver' ? 'active' : ''}" data-search-tab="driver">${VF.icon('wheel', 15)} XE CÓ TÀI XẾ</button>
-            <button type="button" class="rcms-search-tab ${searchTab === 'ev' ? 'active' : ''}" data-search-tab="ev">${VF.icon('bolt', 15)} XE ĐIỆN</button>
-          </div>
-          <div class="rcms-search-bar">
-            <input id="fCarSearch" type="text" placeholder="Nhập tên xe, hãng xe muốn thuê (Camry, VinFast, Xpander...)" value="${VF.esc(VF.ui.filters.q || '')}">
-            <select id="fCarSeats" aria-label="Lọc số chỗ">
-              <option value="">Tất cả số chỗ</option>
-              <option value="5" ${filterSeats === '5' ? 'selected' : ''}>Xe 5 chỗ</option>
-              <option value="7" ${filterSeats === '7' ? 'selected' : ''}>Xe 7 chỗ</option>
-            </select>
-            <select id="fCarPrice" aria-label="Lọc khoảng giá">
-              <option value="">Tất cả khoảng giá</option>
-              <option value="under1m" ${filterPrice === 'under1m' ? 'selected' : ''}>Dưới 1.000.000đ / ngày</option>
-              <option value="1m_15m" ${filterPrice === '1m_15m' ? 'selected' : ''}>1.000.000đ – 1.500.000đ</option>
-              <option value="over15m" ${filterPrice === 'over15m' ? 'selected' : ''}>Trên 1.500.000đ / ngày</option>
-            </select>
-            <button type="button" id="heroSearchBtn" class="rcms-search-btn">TÌM THUÊ XE</button>
+          <div class="rcms-search-card">
+            <div class="rcms-search-tabs" role="tablist" aria-label="Loại hình thuê xe">
+              <button type="button" class="rcms-search-tab ${searchTab === 'all' ? 'active' : ''}" data-search-tab="all">${VF.icon('car', 15)} Tất cả xe</button>
+              <button type="button" class="rcms-search-tab ${searchTab === 'self' ? 'active' : ''}" data-search-tab="self">${VF.icon('user', 15)} Xe tự lái</button>
+              <button type="button" class="rcms-search-tab ${searchTab === 'driver' ? 'active' : ''}" data-search-tab="driver">${VF.icon('wheel', 15)} Xe có tài xế</button>
+              <button type="button" class="rcms-search-tab ${searchTab === 'ev' ? 'active' : ''}" data-search-tab="ev">${VF.icon('bolt', 15)} Xe điện VinFast</button>
+            </div>
+            <div class="rcms-search-bar">
+              <div class="search-field-icon">
+                ${VF.icon('search', 16)}
+                <input id="fCarSearch" type="text" placeholder="Tìm tên xe, hãng xe (Vios, VinFast, Camry, Xpander...)" value="${VF.esc(VF.ui.filters.q || '')}">
+              </div>
+              <select id="fCarSeats" aria-label="Lọc số chỗ">
+                <option value="">Tất cả số chỗ</option>
+                <option value="5" ${filterSeats === '5' ? 'selected' : ''}>Xe 5 chỗ</option>
+                <option value="7" ${filterSeats === '7' ? 'selected' : ''}>Xe 7 chỗ</option>
+              </select>
+              <select id="fCarPrice" aria-label="Lọc khoảng giá">
+                <option value="">Tất cả mức giá</option>
+                <option value="under1m" ${filterPrice === 'under1m' ? 'selected' : ''}>Dưới 1.000.000đ / ngày</option>
+                <option value="1m_15m" ${filterPrice === '1m_15m' ? 'selected' : ''}>1.000.000đ – 1.500.000đ</option>
+                <option value="over15m" ${filterPrice === 'over15m' ? 'selected' : ''}>Trên 1.500.000đ / ngày</option>
+              </select>
+              <button type="button" id="heroSearchBtn" class="rcms-search-btn">${VF.icon('search', 15)} Tìm xe ngay</button>
+            </div>
           </div>
         </div>
       </section>
@@ -200,7 +227,9 @@
                       <article class="rcms-car-card">
                         ${renderCarPhoto(lx, idx)}
                         <div class="car-card-body">
-                          <h4 class="car-card-title">${VF.esc(lx.tenLoaiXe)}</h4>
+                          <h4 class="car-card-title">
+                            <button type="button" class="car-title-btn" data-action="open-detail" data-loaixe="${lx.maLoaiXe}">${VF.esc(lx.tenLoaiXe)}</button>
+                          </h4>
                           <div class="car-card-specs">${VF.esc(lx.cauHinh)}</div>
                           <div class="car-price-row">
                             <span class="car-price-red num">${VF.vnd(lx.giaThueNgay)} <small>/ Ngày</small></span>
@@ -210,9 +239,10 @@
                             <span>Tài xế: <strong class="num">${VF.vnd(lx.phiTaiXeNgay)}/ng</strong></span>
                             <span>Bãi: <strong>${readyOfType}/${carsOfType.length}</strong> sẵn sàng</span>
                           </div>
-                          <button type="button" class="btn btn-primary" style="width:100%;margin-top:auto" data-action="open-booking" data-loaixe="${lx.maLoaiXe}" ${kh.trangThai === 'Cấm thuê' ? 'disabled' : ''}>
-                            Đặt xe &amp; Cọc giữ chỗ
-                          </button>
+                          <div class="car-actions-pair">
+                            <button type="button" class="btn btn-sm car-btn-detail" data-action="open-detail" data-loaixe="${lx.maLoaiXe}">Xem chi tiết</button>
+                            <button type="button" class="btn btn-primary btn-sm car-btn-book" data-action="open-booking" data-loaixe="${lx.maLoaiXe}" ${kh.trangThai === 'Cấm thuê' ? 'disabled' : ''}>Đặt xe ngay</button>
+                          </div>
                         </div>
                       </article>
                     `;
@@ -279,8 +309,9 @@
                     <div class="summary-line"><span>Xe sẵn sàng</span><strong>${readyCount} / ${VF.state.d2_xe.length} xe</strong></div>
                     <div class="summary-line"><span>Chỗ trống bãi</span><strong>${parkInfo.soChoTrong} / ${parkInfo.bai.sucChua} ô</strong></div>
                     <div class="summary-line"><span>Trạm sạc điện</span><strong>${VF.esc(parkInfo.bai.tramSac)}</strong></div>
+                    <div class="summary-line"><span>Hotline 24/7</span><strong>1900 6868</strong></div>
                   </div>
-                  <button type="button" class="btn btn-soft btn-sm" style="width:100%" data-footer-role="NV">Mở Cổng Nhân viên / Quản lí</button>
+                  <button type="button" class="btn btn-soft btn-sm" style="width:100%" data-action="nav" data-view="cust_bookings">Tra cứu đơn đặt của tôi</button>
                 </div>
               </div>
             </aside>
@@ -367,12 +398,125 @@
       });
     });
 
+    container.querySelectorAll('[data-action="open-detail"]').forEach((btn) => {
+      btn.addEventListener('click', () => V.openCarDetailModal(btn.dataset.loaixe, searchTab === 'driver' ? 'Có tài xế' : searchTab === 'self' ? 'Tự lái' : null));
+    });
     container.querySelectorAll('[data-action="open-booking"]').forEach((btn) => {
       btn.addEventListener('click', () => V.openBookingModal(btn.dataset.loaixe, searchTab === 'driver' ? 'Có tài xế' : searchTab === 'self' ? 'Tự lái' : null));
     });
-    container.querySelectorAll('[data-footer-role]').forEach((btn) => {
-      btn.addEventListener('click', () => VF.switchRole(btn.dataset.footerRole));
-    });
+  };
+
+  /* Modal: Chi tiết dòng xe & danh sách xe thực tế tại bãi BAI01 */
+  V.openCarDetailModal = function (maLoaiXe, preferredMode) {
+    const kh = VF.engine.getKH(VF.ui.activeActorId) || VF.state.d4_khach_hang[0];
+    const lx = VF.engine.getLoaiXe(maLoaiXe);
+    if (!lx) return;
+
+    const cars = VF.state.d2_xe.filter((x) => x.maLoaiXe === lx.maLoaiXe);
+    const readyCars = cars.filter((x) => x.trangThai === 'Sẵn sàng');
+    const isEv = lx.nhienLieu === 'Điện';
+    const segmentLabel = lx.soCho >= 7 ? 'Xe 7 chỗ (Gia đình / Doanh nghiệp)' : (isEv ? 'Ô tô điện thông minh 5 chỗ' : 'Xe 5 chỗ tiện nghi');
+
+    const bodyHtml = `
+      <div class="car-detail-hero">
+        <div class="car-detail-photo">
+          <img src="${VF.esc(lx.anhXe)}" alt="${VF.esc(lx.tenLoaiXe)}" width="960" height="540">
+          ${lx.badgeTag ? `<span class="car-hot-badge ${isEv ? 'ev' : lx.badgeTag === 'VIP' ? 'vip' : ''}">${VF.esc(lx.badgeTag)}</span>` : ''}
+          <div class="car-star-bar">
+            <span class="stars-gold">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+            <span>${VF.esc(lx.hang)} • ${lx.soCho} chỗ • ${VF.esc(lx.nhienLieu)}</span>
+          </div>
+        </div>
+
+        <div class="car-detail-overview">
+          <div class="car-detail-kicker">${VF.esc(lx.hang.toUpperCase())} • MÃ DÒNG ${VF.esc(lx.maLoaiXe)}</div>
+          <h3 class="car-detail-name">${VF.esc(lx.tenLoaiXe)}</h3>
+          <p class="car-detail-desc">${VF.esc(lx.cauHinh)}</p>
+
+          <div class="car-detail-price-box">
+            <div>
+              <div class="car-detail-price-main num">${VF.vnd(lx.giaThueNgay)} <small>/ ngày</small></div>
+              <div class="car-detail-price-sub">Cọc giữ chỗ: <strong class="num">${VF.vnd(lx.tienCoc)}</strong> (trừ thẳng vào hóa đơn)</div>
+            </div>
+            <span class="badge ${readyCars.length > 0 ? 'badge-success' : 'badge-warn'}">${readyCars.length}/${cars.length} xe sẵn sàng</span>
+          </div>
+
+          <div class="car-detail-chips">
+            <span class="detail-chip">${VF.icon('users', 14)} ${lx.soCho} chỗ ngồi</span>
+            <span class="detail-chip">${VF.icon(isEv ? 'bolt' : 'fuel', 14)} Nhiên liệu: ${VF.esc(lx.nhienLieu)}</span>
+            <span class="detail-chip">${VF.icon('wheel', 14)} Tài xế: ${VF.vnd(lx.phiTaiXeNgay)}/ngày</span>
+            <span class="detail-chip">${VF.icon('parking', 14)} Bãi xe RCMS (Bình Thạnh)</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="car-detail-grid">
+        <div class="summary-box">
+          <strong style="margin-bottom:4px;font-size:13.5px">Thông số &amp; Điều kiện thuê</strong>
+          <div class="summary-line"><span>Hãng sản xuất</span><strong>${VF.esc(lx.hang)}</strong></div>
+          <div class="summary-line"><span>Phân khúc</span><strong>${segmentLabel}</strong></div>
+          <div class="summary-line"><span>Thuê tự lái</span><strong>Nhận &amp; trả tại bãi (cần CCCD + GPLX)</strong></div>
+          <div class="summary-line"><span>Thuê có tài xế</span><strong>Đón tận nơi (không cần GPLX)</strong></div>
+          <div class="summary-line"><span>Chính sách hủy</span><strong>Hoàn 100% cọc khi hủy sớm mốc 24h</strong></div>
+        </div>
+
+        <div class="summary-box">
+          <strong style="margin-bottom:4px;font-size:13.5px">Biểu giá &amp; Phụ phí công khai</strong>
+          <div class="summary-line"><span>Giá thuê theo ngày</span><strong class="num">${VF.vnd(lx.giaThueNgay)} / ngày</strong></div>
+          <div class="summary-line"><span>Tiền cọc giữ chỗ</span><strong class="num" style="color:var(--brand)">${VF.vnd(lx.tienCoc)}</strong></div>
+          <div class="summary-line"><span>Phí tài xế công ty</span><strong class="num">${VF.vnd(lx.phiTaiXeNgay)} / ngày</strong></div>
+          <div class="summary-line"><span>Phụ phí trả quá giờ</span><strong class="num">${VF.vnd(lx.phuPhiQuaGio)} / giờ</strong></div>
+          <div class="summary-line"><span>Phụ phí thiếu ${isEv ? 'pin' : 'nhiên liệu'}</span><strong class="num">${VF.vnd(lx.phuPhiThieuNhienLieu)} / mức</strong></div>
+        </div>
+      </div>
+
+      <div style="margin-top:14px">
+        <div style="font-size:13.5px;font-weight:700;margin-bottom:8px">Danh sách xe thực tế đang quản lí tại Bãi RCMS (${cars.length} xe)</div>
+        <div class="table-wrap" style="border:1px solid var(--border);border-radius:8px">
+          <table>
+            <thead>
+              <tr>
+                <th>Biển số</th>
+                <th>Màu sắc</th>
+                <th class="num">Năm SX</th>
+                <th class="num">Số KM</th>
+                <th class="num">${isEv ? 'Mức pin' : 'Nhiên liệu'}</th>
+                <th>Vị trí bãi</th>
+                <th>Trạng thái</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${cars.map((c) => `
+                <tr>
+                  <td><strong>${VF.esc(c.bienSo)}</strong></td>
+                  <td>${VF.esc(c.mau)}</td>
+                  <td class="num">${c.namSX}</td>
+                  <td class="num">${Number(c.soKm || 0).toLocaleString('vi-VN')} km</td>
+                  <td class="num">${c.mucNhienLieu}%</td>
+                  <td><code>${VF.esc(c.viTriO)}</code></td>
+                  <td>${statusBadge(c.trangThai)}</td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    `;
+
+    VF.openDialog(
+      `Chi tiết xe – ${lx.tenLoaiXe}`,
+      bodyHtml,
+      `<button type="button" class="btn" data-close-dialog>Đóng</button>
+       <button type="button" id="detailBookNowBtn" class="btn btn-primary" ${kh && kh.trangThai === 'Cấm thuê' ? 'disabled' : ''}>${VF.icon('calendar', 16)} Đặt xe &amp; Cọc giữ chỗ ngay</button>`,
+      { wide: true }
+    );
+
+    const bookBtn = document.getElementById('detailBookNowBtn');
+    if (bookBtn) {
+      bookBtn.addEventListener('click', () => {
+        V.openBookingModal(lx.maLoaiXe, preferredMode);
+      });
+    }
   };
 
   /* Modal: 5.1.1 -> 5.1.4 Đặt xe & Cọc giữ chỗ trực tuyến */

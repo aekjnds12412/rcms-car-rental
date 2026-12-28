@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>RCMS – Hệ thống Quản lí Cho thuê Ô tô</title>
-  <link rel="stylesheet" href="css/styles.css?v=6">
+  <link rel="stylesheet" href="css/styles.css?v=7">
 </head>
 <body class="mode-storefront">
   <!-- AUTHENTICATION GATE (First screen: Login & Register persisted in real SQLite 3) -->
@@ -16,20 +16,6 @@
       <div class="pub-container pub-top-inner">
         <div class="pub-greeting">Kính chào quý khách hàng đến với <strong>Hệ thống Quản lí Thuê xe RCMS</strong> • 1 bãi đỗ trung tâm TP.HCM</div>
         <div class="pub-top-controls">
-          <div class="role-switcher role-switcher-inv">
-            <label for="pubRoleSelect">Vai trò:</label>
-            <select id="pubRoleSelect" aria-label="Chọn vai trò thao tác">
-              <option value="KH">Khách hàng (KH)</option>
-              <option value="NV">Nhân viên quầy/bãi (NV)</option>
-              <option value="TX">Tài xế (TX)</option>
-              <option value="QL">Quản lí (QL)</option>
-              <option value="BPKT">Bộ phận kỹ thuật (BPKT)</option>
-              <option value="CTT">Cổng thanh toán (CTT)</option>
-            </select>
-          </div>
-          <div id="pubActorWrap" class="role-switcher role-switcher-inv">
-            <select id="pubActorSelect" aria-label="Chọn hồ sơ khách hàng"></select>
-          </div>
           <span id="pubUserPill" class="user-session-pill user-session-inv" style="display:none"></span>
           <button type="button" id="pubLogoutBtn" class="btn-logout-inv" style="display:none" title="Đăng xuất tài khoản">Đăng xuất</button>
           <button type="button" id="pubNotifBtn" class="icon-btn icon-btn-inv" aria-label="Xem thông báo">
@@ -57,7 +43,6 @@
           <button type="button" class="pub-link" data-pub-view="cust_catalog" data-pub-tab="ev">XE ĐIỆN</button>
           <button type="button" class="pub-link" data-pub-view="cust_bookings">PHIẾU ĐẶT &amp; HỢP ĐỒNG</button>
           <button type="button" class="pub-link" data-pub-view="cust_profile">HỒ SƠ &amp; VIP</button>
-          <button type="button" class="pub-link pub-link-ops" id="pubSwitchOpsBtn">VẬN HÀNH NỘI BỘ</button>
         </nav>
       </div>
     </div>
@@ -92,23 +77,7 @@
         </div>
 
         <div class="topbar-right">
-          <div class="role-switcher">
-            <label for="roleSelect">Vai trò:</label>
-            <select id="roleSelect" aria-label="Chọn vai trò thao tác">
-              <option value="KH">Khách hàng (Trang chủ)</option>
-              <option value="NV">Nhân viên quầy/bãi (NV)</option>
-              <option value="TX">Tài xế (TX)</option>
-              <option value="QL">Quản lí (QL)</option>
-              <option value="BPKT">Bộ phận kỹ thuật (BPKT)</option>
-              <option value="CTT">Cổng thanh toán (CTT)</option>
-            </select>
-          </div>
-
-          <div id="actorPickerWrap" class="role-switcher">
-            <label for="actorSelect">Tài khoản:</label>
-            <select id="actorSelect" aria-label="Chọn hồ sơ hoạt động"></select>
-          </div>
-
+          <span id="opsRoleBadge" class="badge badge-info" style="display:none"></span>
           <span id="opsUserPill" class="user-session-pill" style="display:none"></span>
           <button type="button" id="opsLogoutBtn" class="btn btn-sm" style="display:none" title="Đăng xuất tài khoản">Đăng xuất</button>
 
@@ -153,14 +122,13 @@
         </ul>
       </div>
       <div>
-        <h4>CỔNG VẬN HÀNH 6 TÁC NHÂN</h4>
-        <div class="footer-role-grid">
-          <button type="button" class="footer-role-btn" data-footer-role="NV">Nhân viên quầy/bãi</button>
-          <button type="button" class="footer-role-btn" data-footer-role="TX">Cổng Tài xế</button>
-          <button type="button" class="footer-role-btn" data-footer-role="QL">Quản lí &amp; Báo cáo</button>
-          <button type="button" class="footer-role-btn" data-footer-role="BPKT">Bộ phận kỹ thuật</button>
-          <button type="button" class="footer-role-btn" data-footer-role="CTT">Cổng thanh toán</button>
-        </div>
+        <h4>HỖ TRỢ &amp; THANH TOÁN</h4>
+        <ul class="pub-footer-list">
+          <li>Thanh toán chuyển khoản VietQR (MB Bank)</li>
+          <li>Giờ nhận &amp; trả xe tại bãi: 06:00 – 22:00</li>
+          <li>Hỗ trợ đặt xe &amp; sự cố 24/7: <strong>1900 6868</strong></li>
+          <li style="margin-top:8px"><button type="button" id="footerLogoutBtn" class="footer-role-btn">Đăng xuất / Đổi tài khoản</button></li>
+        </ul>
       </div>
     </div>
     <div class="pub-copyright">
@@ -181,14 +149,14 @@
   <div id="toastStack" class="toast-stack" aria-live="polite"></div>
 
   <script src="vendor/sql-wasm.js"></script>
-  <script src="js/icons.js?v=6"></script>
-  <script src="js/seed.js?v=6"></script>
-  <script src="js/store.js?v=6"></script>
-  <script src="js/auth-sqlite.js?v=6"></script>
-  <script src="js/engine.js?v=6"></script>
-  <script src="js/views-customer.js?v=6"></script>
-  <script src="js/views-ops.js?v=6"></script>
-  <script src="js/views-manager.js?v=6"></script>
-  <script src="js/app.js?v=6"></script>
+  <script src="js/icons.js?v=7"></script>
+  <script src="js/seed.js?v=7"></script>
+  <script src="js/store.js?v=7"></script>
+  <script src="js/auth-sqlite.js?v=7"></script>
+  <script src="js/engine.js?v=7"></script>
+  <script src="js/views-customer.js?v=7"></script>
+  <script src="js/views-ops.js?v=7"></script>
+  <script src="js/views-manager.js?v=7"></script>
+  <script src="js/app.js?v=7"></script>
 </body>
 </html>
