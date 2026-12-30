@@ -23,11 +23,70 @@
 
     const maxRev = Math.max(1, ...rev.byDate.map((d) => d[1]));
 
+    /* Build visual analytics datasets for projector-ready charts */
+    const modelRevenueMap = {};
+    VF.state.d1_loai_xe.forEach((lx) => {
+      modelRevenueMap[lx.maLoaiXe] = { name: lx.tenLoaiXe, fuel: lx.nhienLieu, paid: 0, booked: 0, trips: 0 };
+    });
+    VF.state.d10_hoa_don.forEach((hd) => {
+      const contract = VF.state.d9_hop_dong_thue.find((c) => c.maHopDong === hd.maHopDong);
+      const xe = contract ? VF.engine.getXe(contract.maXe) : null;
+      if (xe && modelRevenueMap[xe.maLoaiXe]) {
+        modelRevenueMap[xe.maLoaiXe].paid += Number(hd.tongTien || 0);
+      }
+    });
+    VF.state.d8_phieu_dat_xe.forEach((p) => {
+      if (modelRevenueMap[p.maLoaiXe] && p.trangThai !== 'Đã hủy') {
+        modelRevenueMap[p.maLoaiXe].booked += Number(p.tienThueDuKien || 0);
+        modelRevenueMap[p.maLoaiXe].trips += 1;
+      }
+    });
+    const topModels = Object.values(modelRevenueMap)
+      .filter((m) => m.paid > 0 || m.booked > 0)
+      .sort((a, b) => (b.paid + b.booked) - (a.paid + a.booked))
+      .slice(0, 6);
+    const maxModelVal = Math.max(1, ...topModels.map((m) => Math.max(m.paid, m.booked)));
+
+    const totalCap = VF.state.d11_bai_do.sucChua || 28;
+    const readyCarsCnt = VF.state.d2_xe.filter((x) => x.trangThai === 'Sẵn sàng').length;
+    const rentedCarsCnt = VF.state.d2_xe.filter((x) => x.trangThai === 'Đang thuê').length;
+    const maintCarsCnt = VF.state.d2_xe.filter((x) => x.trangThai === 'Đang bảo trì').length;
+    const inLotCnt = readyCarsCnt + maintCarsCnt;
+    const emptySlotsCnt = Math.max(0, totalCap - inLotCnt);
+    const lotFillPct = Math.round((inLotCnt / totalCap) * 100);
+
+    const evCount = VF.state.d2_xe.filter((x) => {
+      const lx = VF.engine.getLoaiXe(x.maLoaiXe);
+      return lx && lx.nhienLieu === 'Điện';
+    }).length;
+    const gasCount = VF.state.d2_xe.length - evCount;
+    const seat5Count = VF.state.d2_xe.filter((x) => {
+      const lx = VF.engine.getLoaiXe(x.maLoaiXe);
+      return lx && lx.soCho <= 5;
+    }).length;
+    const seat7Count = VF.state.d2_xe.length - seat5Count;
+
+    /* SVG Donut geometry (r=54, C=339.29) */
+    const C = 2 * Math.PI * 54;
+    const segs = [
+      { label: 'Xe sẵn sàng tại bãi', count: readyCarsCnt, color: '#16A34A' },
+      { label: 'Xe đang cho thuê', count: rentedCarsCnt, color: '#B31C25' },
+      { label: 'Xe đang bảo trì', count: maintCarsCnt, color: '#D97706' },
+      { label: 'Ô trống còn lại', count: emptySlotsCnt, color: '#CBD5E1' }
+    ];
+    let offsetAcc = 0;
+    const donutCircles = segs.map((s) => {
+      const len = (s.count / totalCap) * C;
+      const circle = `<circle cx="70" cy="70" r="54" fill="none" stroke="${s.color}" stroke-width="18" stroke-dasharray="${len.toFixed(2)} ${(C - len).toFixed(2)}" stroke-dashoffset="${(-offsetAcc).toFixed(2)}" transform="rotate(-90 70 70)"/>`;
+      offsetAcc += len;
+      return circle;
+    }).join('');
+
     container.innerHTML = `
       <div class="section-header">
         <div>
           <h2>Báo cáo & Thống kê điều hành (Nhánh 7.0)</h2>
-          <p class="section-desc">BR-25 & BR-26: Chỉ đọc dữ liệu, phân biệt rõ doanh thu với lợi nhuận; doanh thu gồm Tổng tiền hóa đơn + cọc mất hợp lệ (không tính cọc đang giữ/đã hoàn).</p>
+          <p class="section-desc">Theo dõi doanh thu, cơ cấu đội xe, tỷ lệ lấp đầy bãi BAI01 và hiệu suất khai thác theo thời gian thực.</p>
         </div>
       </div>
 
@@ -59,8 +118,92 @@
         </div>
         <div class="kpi-card">
           <div class="kpi-label">Đội xe sẵn sàng / tổng</div>
-          <div class="kpi-value">${VF.state.d2_xe.filter((x) => x.trangThai === 'Sẵn sàng').length} / ${VF.state.d2_xe.length}</div>
-          <div class="kpi-sub">Đang cho thuê: ${VF.state.d2_xe.filter((x) => x.trangThai === 'Đang thuê').length} xe</div>
+          <div class="kpi-value">${readyCarsCnt} / ${VF.state.d2_xe.length}</div>
+          <div class="kpi-sub">Đang cho thuê: ${rentedCarsCnt} xe • Bảo trì: ${maintCarsCnt} xe</div>
+        </div>
+      </div>
+
+      <!-- Visual Charts Row for Executive Presentation -->
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">Biểu đồ Doanh thu &amp; Giá trị đặt theo dòng xe</h3>
+            <div class="chart-legend-inline">
+              <span><i style="background:#B31C25"></i>Đã thu (Hóa đơn)</span>
+              <span><i style="background:#F59E0B"></i>Đơn đặt dự kiến</span>
+            </div>
+          </div>
+          <div class="card-body">
+            ${topModels.length ? `
+              <div class="chart-bar-list">
+                ${topModels.map((m) => `
+                  <div class="chart-bar-item">
+                    <div class="chart-bar-head">
+                      <strong>${VF.esc(m.name)}</strong>
+                      <span class="num">${m.trips} lượt • Thực thu: <strong style="color:#B31C25">${VF.vnd(m.paid)}</strong></span>
+                    </div>
+                    <div class="chart-dual-track">
+                      <div class="chart-track-row">
+                        <div class="chart-fill-paid" style="width:${m.paid > 0 ? Math.max(6, Math.round((m.paid / maxModelVal) * 100)) : 0}%"></div>
+                      </div>
+                      <div class="chart-track-row">
+                        <div class="chart-fill-booked" style="width:${m.booked > 0 ? Math.max(6, Math.round((m.booked / maxModelVal) * 100)) : 0}%"></div>
+                        <span class="chart-track-val num">${VF.vnd(m.booked)}</span>
+                      </div>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            ` : '<div class="empty-state">Chưa có dữ liệu doanh thu theo dòng xe.</div>'}
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">Biểu đồ Công suất Bãi BAI01 &amp; Cơ cấu đội xe</h3>
+          </div>
+          <div class="card-body">
+            <div class="donut-layout">
+              <div class="donut-wrap">
+                <svg viewBox="0 0 140 140" width="146" height="146" role="img" aria-label="Biểu đồ tỷ lệ sử dụng bãi xe BAI01">
+                  ${donutCircles}
+                  <text x="70" y="66" text-anchor="middle" font-size="22" font-weight="800" fill="#0F172A">${lotFillPct}%</text>
+                  <text x="70" y="84" text-anchor="middle" font-size="11" font-weight="600" fill="#64748B">${inLotCnt}/${totalCap} ô bãi</text>
+                </svg>
+              </div>
+              <div class="donut-legend">
+                ${segs.map((s) => `
+                  <div class="donut-legend-row">
+                    <span><i style="background:${s.color}"></i>${VF.esc(s.label)}</span>
+                    <strong class="num">${s.count} (${Math.round((s.count / totalCap) * 100)}%)</strong>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+
+            <div class="mix-bars-wrap">
+              <div class="mix-bar-block">
+                <div class="mix-bar-head">
+                  <span>Cơ cấu nhiên liệu (${VF.state.d2_xe.length} xe)</span>
+                  <strong class="num">Xăng: ${gasCount} (${Math.round((gasCount / VF.state.d2_xe.length) * 100)}%) • Điện VinFast: ${evCount} (${Math.round((evCount / VF.state.d2_xe.length) * 100)}%)</strong>
+                </div>
+                <div class="mix-stack">
+                  <div style="width:${(gasCount / VF.state.d2_xe.length) * 100}%;background:#334155"></div>
+                  <div style="width:${(evCount / VF.state.d2_xe.length) * 100}%;background:#2563EB"></div>
+                </div>
+              </div>
+              <div class="mix-bar-block">
+                <div class="mix-bar-head">
+                  <span>Phân khúc số chỗ</span>
+                  <strong class="num">5 chỗ: ${seat5Count} xe • 7 chỗ: ${seat7Count} xe</strong>
+                </div>
+                <div class="mix-stack">
+                  <div style="width:${(seat5Count / VF.state.d2_xe.length) * 100}%;background:#B31C25"></div>
+                  <div style="width:${(seat7Count / VF.state.d2_xe.length) * 100}%;background:#E67E22"></div>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
 

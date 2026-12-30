@@ -324,19 +324,19 @@
         <div class="pub-container">
           <div class="sec-heading-center">
             <h2>QUY TRÌNH &amp; CAM KẾT DỊCH VỤ RCMS</h2>
-            <p>Thiết kế bám sát 7 giai đoạn giao dịch và 26 quy tắc nghiệp vụ giúp minh bạch từ lúc giữ xe đến xuất hóa đơn.</p>
+            <p>Quy trình 7 bước rõ ràng giúp bạn an tâm trọn vẹn từ lúc chọn xe giữ chỗ đến khi nhận hóa đơn.</p>
           </div>
 
           <div class="pillars-grid" style="margin-bottom:26px">
             <div class="pillar-card">
               <div class="pillar-icon">${VF.icon('car', 20)}</div>
               <h4>Tự lái &amp; Có tài xế</h4>
-              <p>Linh hoạt nhận xe tại bãi BAI01 (có GPLX) hoặc chọn tài xế công ty đón tận nơi và theo dõi trạng thái phân công.</p>
+              <p>Linh hoạt nhận xe tại bãi RCMS Bình Thạnh (có GPLX) hoặc chọn tài xế công ty đón tận nơi đúng giờ.</p>
             </div>
             <div class="pillar-card">
               <div class="pillar-icon">${VF.icon('card', 20)}</div>
               <h4>Cọc giữ chỗ rõ ràng</h4>
-              <p>Tiền cọc không quá 90% giá ngày (BR-10), được trừ trực tiếp vào hóa đơn thanh toán, không thu cọc lần hai lúc giao xe.</p>
+              <p>Tiền cọc tối đa 90% giá thuê 1 ngày, được trừ trực tiếp vào hóa đơn thanh toán, không thu cọc lần hai lúc giao xe.</p>
             </div>
             <div class="pillar-card">
               <div class="pillar-icon">${VF.icon('shield', 20)}</div>
@@ -353,12 +353,12 @@
           <div class="steps-strip">
             ${[
               ['1', 'Đăng ký hồ sơ', 'Kiểm tra CCCD, GPLX & điểm uy tín'],
-              ['2', 'Kiểm tra lịch', 'Tìm xe trống & suất tài xế thực tế'],
-              ['3', 'Thu cọc & chốt', 'Cọc trực tuyến, khóa giá vào D8'],
-              ['4', 'Phân công TX', 'Nhân viên chọn & tài xế xác nhận'],
-              ['5', 'HĐ & Giao xe', 'Xác nhận HĐ trực tuyến, lập biên bản'],
-              ['6', 'Nhận xe & Phí', 'Đối chiếu km, pin/NL, tính bảng giá'],
-              ['7', 'Hóa đơn D10', 'Thu tiền mặt hoặc trực tuyến, trừ cọc']
+              ['2', 'Chọn xe trống', 'Chọn đúng biển số & màu xe yêu thích'],
+              ['3', 'Đặt cọc giữ chỗ', 'Chuyển khoản MB Bank, chốt giá cố định'],
+              ['4', 'Phân công tài xế', 'Điều phối tài xế (nếu thuê có tài)'],
+              ['5', 'Ký HĐ & Giao xe', 'Xác nhận hợp đồng, kiểm tra nhận xe'],
+              ['6', 'Trả xe & Đối chiếu', 'Kiểm tra tình trạng xe, tính phí rõ ràng'],
+              ['7', 'Thanh toán & HĐ', 'Trừ tiền cọc đã đóng, xuất hóa đơn']
             ].map(([n, t, s]) => `<div class="step-box"><div class="step-num">${n}</div><strong>${t}</strong><span>${s}</span></div>`).join('')}
           </div>
         </div>
@@ -630,7 +630,7 @@
         <div id="bkEstimateBox" class="form-field full"></div>
         <div class="form-field full">
           <div class="alert-box alert-info" style="margin-bottom:0;font-size:12.5px">
-            <strong>Chính sách cọc &amp; hủy (BR-03, BR-05, BR-06, BR-07):</strong> Phiếu đã xác nhận không đổi trực tiếp. Hủy sớm (trước giờ nhận và trong vòng 24h sau cọc hoặc còn ≥ 24h trước giờ nhận) được hoàn đủ cọc &amp; trả voucher. Hủy muộn hoặc quá hạn 24h sau giờ nhận sẽ mất cọc.
+            <strong>Chính sách cọc &amp; hủy:</strong> Phiếu đã xác nhận không đổi trực tiếp. Hủy sớm (trước giờ nhận và trong vòng 24h sau cọc hoặc còn ≥ 24h trước giờ nhận) được hoàn đủ 100% cọc &amp; trả voucher. Hủy muộn hoặc quá hạn 24h sau giờ nhận sẽ mất cọc.
           </div>
         </div>
       </form>
@@ -665,7 +665,7 @@
       }
       estBox.innerHTML = `
         <div class="summary-box">
-          <div class="summary-line"><span>Số ngày thuê (làm tròn lên theo BR-11)</span><strong class="num">${est.soNgayThue} ngày</strong></div>
+          <div class="summary-line"><span>Số ngày thuê dự kiến (làm tròn theo ngày)</span><strong class="num">${est.soNgayThue} ngày</strong></div>
           <div class="summary-line"><span>Tiền thuê gốc (${VF.vnd(est.donGiaThue)}/ngày)</span><span class="num">${VF.vnd(est.tienThueGoc)}</span></div>
           ${est.phuThuUyTin > 0 ? `<div class="summary-line" style="color:var(--warn-text)"><span>Phụ thu uy tín (+${Math.round(est.tiLePhuThu * 100)}%)</span><span class="num">+${VF.vnd(est.phuThuUyTin)}</span></div>` : ''}
           ${est.giamGia > 0 ? `<div class="summary-line" style="color:var(--success-text)"><span>Giảm giá Voucher VIP (-${Math.round(est.tiLeGiam * 100)}% tiền thuê)</span><span class="num">-${VF.vnd(est.giamGia)}</span></div>` : ''}
@@ -762,24 +762,43 @@
         </div>
       </div>
 
-      <div class="form-field" style="margin-bottom:12px">
-        <label for="gwBankRef">Mã giao dịch ngân hàng / cổng (tùy chọn – để trống sẽ tự sinh)</label>
-        <input id="gwBankRef" type="text" placeholder="Ví dụ: MB20261228001">
+      <div class="form-field" style="margin-bottom:14px">
+        <label for="gwBankRef">Mã giao dịch chuyển khoản MB Bank (không bắt buộc)</label>
+        <input id="gwBankRef" type="text" placeholder="Ví dụ: MB20261230001">
       </div>
 
-      <div class="alert-box alert-info" style="font-size:12.5px">
-        Sau khi khách quét mã MB Bank thanh toán, chọn trạng thái phản hồi từ <strong>Cổng thanh toán</strong> để hoàn tất luồng giao dịch:
-      </div>
-
-      <div class="actions-row">
-        <button type="button" id="gwSuccess" class="btn btn-success">${VF.icon('check', 16)} Thanh toán thành công (tự động)</button>
-        ${req.method === 'Chuyển khoản' ? `<button type="button" id="gwReconcile" class="btn btn-soft">Tôi đã chuyển khoản (Chờ NV đối soát QR)</button>` : ''}
-        ${isDeposit ? `<button type="button" id="gwConflict" class="btn btn-soft">Thành công nhưng trùng lịch (Test hoàn cọc 5.1.5 → 5.1.7)</button>` : ''}
-        <button type="button" id="gwFail" class="btn btn-danger">${VF.icon('x', 16)} Thanh toán thất bại</button>
-      </div>
+      ${VF.ui.role === 'KH' ? `
+        <div class="actions-row" style="margin-bottom:10px">
+          ${req.method === 'Chuyển khoản'
+            ? `<button type="button" id="gwReconcile" class="btn btn-primary" style="flex:1;justify-content:center;min-height:42px">${VF.icon('check', 16)} Tôi đã chuyển khoản MB Bank – Gửi xác nhận</button>`
+            : `<button type="button" id="gwSuccess" class="btn btn-primary" style="flex:1;justify-content:center;min-height:42px">${VF.icon('check', 16)} Xác nhận thanh toán ngay</button>`}
+        </div>
+        <details class="gw-demo-details">
+          <summary>Tùy chọn mô phỏng phản hồi ngân hàng (dành cho Demo)</summary>
+          <div class="actions-row" style="margin-top:10px">
+            ${req.method === 'Chuyển khoản' ? `<button type="button" id="gwSuccess" class="btn btn-success btn-sm">${VF.icon('check', 15)} Xác nhận thành công tức thì</button>` : ''}
+            ${isDeposit ? `<button type="button" id="gwConflict" class="btn btn-soft btn-sm">Mô phỏng trùng lịch (tự hoàn cọc)</button>` : ''}
+            <button type="button" id="gwFail" class="btn btn-danger btn-sm">${VF.icon('x', 15)} Mô phỏng giao dịch thất bại</button>
+          </div>
+        </details>
+      ` : `
+        <div class="alert-box alert-info" style="font-size:12.5px">
+          Chọn trạng thái phản hồi từ <strong>Cổng thanh toán</strong> để xử lí giao dịch:
+        </div>
+        <div class="actions-row">
+          <button type="button" id="gwSuccess" class="btn btn-success">${VF.icon('check', 16)} Thanh toán thành công (tự động)</button>
+          ${req.method === 'Chuyển khoản' ? `<button type="button" id="gwReconcile" class="btn btn-soft">Chuyển chờ NV đối soát QR</button>` : ''}
+          ${isDeposit ? `<button type="button" id="gwConflict" class="btn btn-soft">Thành công nhưng trùng lịch (Hoàn cọc)</button>` : ''}
+          <button type="button" id="gwFail" class="btn btn-danger">${VF.icon('x', 16)} Thanh toán thất bại</button>
+        </div>
+      `}
     `;
 
-    VF.openDialog(title, bodyHtml, `<button type="button" class="btn" data-close-dialog>Để sau (xử lí ở tab Cổng thanh toán)</button>`);
+    VF.openDialog(
+      title,
+      bodyHtml,
+      `<button type="button" class="btn" data-close-dialog>${VF.ui.role === 'KH' ? 'Đóng / Thanh toán sau' : 'Đóng'}</button>`
+    );
 
     document.querySelectorAll('#vfDialogBody [data-copy-val]').forEach((btn) => {
       btn.addEventListener('click', () => {
@@ -803,8 +822,10 @@
       VF.render();
     };
 
-    document.getElementById('gwSuccess').addEventListener('click', () => handle('SUCCESS'));
-    document.getElementById('gwFail').addEventListener('click', () => handle('FAIL'));
+    const sucBtn = document.getElementById('gwSuccess');
+    if (sucBtn) sucBtn.addEventListener('click', () => handle('SUCCESS'));
+    const failBtn = document.getElementById('gwFail');
+    if (failBtn) failBtn.addEventListener('click', () => handle('FAIL'));
     const recBtn = document.getElementById('gwReconcile');
     if (recBtn) recBtn.addEventListener('click', () => handle('PENDING_RECONCILE'));
     const confBtn = document.getElementById('gwConflict');
@@ -823,7 +844,7 @@
       <div class="section-header">
         <div>
           <h2>Phiếu đặt, Hợp đồng &amp; Hóa đơn của ${VF.esc(kh.hoTen)}</h2>
-          <p class="section-desc">Theo dõi trọn vòng đời giao dịch từ đặt cọc (D8) → xác nhận hợp đồng (D9) → thanh toán &amp; hóa đơn (D10).</p>
+          <p class="section-desc">Theo dõi đầy đủ trạng thái chuyến đi từ đặt cọc giữ chỗ → xác nhận hợp đồng → thanh toán &amp; hóa đơn.</p>
         </div>
         <button type="button" class="btn btn-primary" data-action="nav" data-view="cust_catalog">${VF.icon('plus', 16)} Đặt xe mới</button>
       </div>
@@ -855,7 +876,7 @@
       ` : ''}
 
       <div class="card">
-        <div class="card-header"><h3 class="card-title">Phiếu đặt xe đã xác nhận cọc – D8 (${bookings.length})</h3></div>
+        <div class="card-header"><h3 class="card-title">Phiếu đặt xe đã xác nhận cọc (${bookings.length})</h3></div>
         <div class="table-wrap">
           ${bookings.length ? `
             <table>
@@ -892,7 +913,7 @@
       </div>
 
       <div class="card">
-        <div class="card-header"><h3 class="card-title">Hợp đồng thuê xe – D9 (${contracts.length})</h3></div>
+        <div class="card-header"><h3 class="card-title">Hợp đồng thuê xe (${contracts.length})</h3></div>
         <div class="table-wrap">
           ${contracts.length ? `
             <table>
@@ -927,7 +948,7 @@
       </div>
 
       <div class="card">
-        <div class="card-header"><h3 class="card-title">Hóa đơn đã thanh toán – D10 (${invoices.length})</h3></div>
+        <div class="card-header"><h3 class="card-title">Hóa đơn đã thanh toán (${invoices.length})</h3></div>
         <div class="table-wrap">
           ${invoices.length ? `
             <table>
@@ -979,8 +1000,8 @@
       `
         <div class="alert-box ${isEarly ? 'alert-success' : 'alert-danger'}">
           ${isEarly
-            ? `<strong>Hủy sớm hợp lệ (BR-06):</strong> Bạn được <strong>hoàn đủ ${VF.vnd(p.tienCoc)}</strong> về ${VF.esc(p.hinhThucCoc)} qua Cổng thanh toán và hoàn lại voucher (nếu có).`
-            : `<strong>Cảnh báo hủy muộn (BR-07):</strong> Đã vượt ngưỡng 24h theo chính sách. Nếu xác nhận hủy, bạn sẽ <strong>mất toàn bộ tiền cọc ${VF.vnd(p.tienCoc)}</strong> và không được hoàn voucher.`}
+            ? `<strong>Hủy sớm hợp lệ:</strong> Bạn được <strong>hoàn đủ ${VF.vnd(p.tienCoc)}</strong> về ${VF.esc(p.hinhThucCoc)} và hoàn lại voucher (nếu có).`
+            : `<strong>Cảnh báo hủy muộn:</strong> Đã vượt ngưỡng 24h theo chính sách. Nếu xác nhận hủy, bạn sẽ <strong>mất toàn bộ tiền cọc ${VF.vnd(p.tienCoc)}</strong> và không được hoàn voucher.`}
         </div>
         <div class="form-field">
           <label for="cancelReason">Lí do hủy (tùy chọn)</label>
@@ -1115,8 +1136,8 @@
     container.innerHTML = `<div class="pub-inner-page">
       <div class="section-header">
         <div>
-          <h2>Hồ sơ khách hàng, Uy tín &amp; Voucher VIP (Nhánh 2.0)</h2>
-          <p class="section-desc">Quản lí thông tin cá nhân (2.1), theo dõi điểm uy tín 0–100 (BR-15..17) và ưu đãi hạng VIP (BR-19).</p>
+          <h2>Hồ sơ khách hàng, Điểm uy tín &amp; Ưu đãi VIP</h2>
+          <p class="section-desc">Cập nhật giấy tờ cá nhân, theo dõi điểm uy tín 0–100 và mã ưu đãi dành riêng cho hạng VIP.</p>
         </div>
         <button type="button" class="btn btn-soft" id="newCustBtn">${VF.icon('plus', 16)} Đăng ký khách hàng mới</button>
       </div>
@@ -1144,7 +1165,7 @@
               <div class="summary-line"><span>Điểm uy tín hiện tại</span><strong class="num">${kh.diemUyTin} / 100 điểm</strong></div>
               <div class="progress-track"><div class="progress-fill" style="width:${kh.diemUyTin}%;background:${kh.diemUyTin < 20 ? '#DC2626' : kh.diemUyTin < 50 ? '#D97706' : '#15803D'}"></div></div>
               <div class="summary-line"><span>Phụ thu uy tín đang áp dụng</span><strong>${Math.round(VF.engine.getCustomerSurchargeRate(kh.diemUyTin) * 100)}%</strong></div>
-              <div style="font-size:12px;color:var(--text-muted)">Quy tắc BR-15..17: Trả xe không vi phạm +5đ; tự lái trả trễ -5đ; hư xe -10đ; phạt nguội -10đ (&lt;1tr) hoặc -20đ (≥1tr). Dưới 50đ phụ thu 20%, dưới 20đ phụ thu 50%, 0đ cấm thuê.</div>
+              <div style="font-size:12px;color:var(--text-muted)">Chính sách tích điểm: Trả xe không vi phạm +5đ; tự lái trả trễ -5đ; hư xe -10đ; phạt nguội -10đ (&lt;1tr) hoặc -20đ (≥1tr). Dưới 50đ phụ thu 20%, dưới 20đ phụ thu 50%, 0đ tạm khóa đặt xe.</div>
             </div>
 
             <h4 style="margin:0 0 8px;font-size:13.5px">Voucher VIP của bạn (${vouchers.length})</h4>
@@ -1170,7 +1191,7 @@
       </div>
 
       <div class="card">
-        <div class="card-header"><h3 class="card-title">Lịch sử vi phạm đã ghi nhận – D5 (${violations.length})</h3></div>
+        <div class="card-header"><h3 class="card-title">Lịch sử vi phạm đã ghi nhận (${violations.length})</h3></div>
         <div class="table-wrap">
           ${violations.length ? `
             <table>
@@ -1212,7 +1233,7 @@
 
     container.querySelector('#newCustBtn').addEventListener('click', () => {
       VF.openDialog(
-        'Đăng ký hồ sơ khách hàng mới (2.1)',
+        'Đăng ký hồ sơ khách hàng mới',
         `<form id="newCustForm" class="form-grid">
           <div class="form-field"><label>Họ và tên *</label><input name="hoTen" type="text" required></div>
           <div class="form-field"><label>Ngày sinh</label><input name="ngaySinh" type="date" value="2000-01-01"></div>

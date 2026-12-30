@@ -1303,6 +1303,48 @@ dialog.vf-dialog.vf-dialog-wide {
 .car-pick-row input[type="radio"] { width: 16px; height: 16px; accent-color: var(--brand); cursor: pointer; }
 .car-pick-row.is-disabled input[type="radio"] { cursor: not-allowed; }
 
+/* Collapsible Demo Controls in Customer Payment Modal */
+.gw-demo-details {
+  border: 1px dashed var(--border-strong);
+  border-radius: 8px;
+  padding: 8px 12px;
+  background: #F8FAFC;
+  font-size: 12.5px;
+  color: var(--text-secondary);
+}
+.gw-demo-details summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--text-muted);
+  user-select: none;
+}
+.gw-demo-details[open] summary { color: var(--text); }
+
+/* Executive Charts on Manager Reports */
+.chart-legend-inline { display: flex; gap: 12px; font-size: 12px; color: var(--text-secondary); flex-wrap: wrap; }
+.chart-legend-inline span { display: inline-flex; align-items: center; gap: 5px; }
+.chart-legend-inline i { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+
+.chart-bar-list { display: flex; flex-direction: column; gap: 12px; }
+.chart-bar-head { display: flex; justify-content: space-between; gap: 8px; font-size: 12.5px; margin-bottom: 5px; flex-wrap: wrap; }
+.chart-dual-track { display: flex; flex-direction: column; gap: 4px; }
+.chart-track-row { display: flex; align-items: center; gap: 8px; background: #F1F5F9; border-radius: 6px; height: 12px; overflow: visible; position: relative; }
+.chart-fill-paid { height: 100%; border-radius: 6px; background: linear-gradient(90deg, #B31C25, #DC2626); min-width: 0; }
+.chart-fill-booked { height: 100%; border-radius: 6px; background: linear-gradient(90deg, #F59E0B, #FBBF24); min-width: 0; }
+.chart-track-val { font-size: 11px; color: var(--text-muted); font-weight: 600; white-space: nowrap; }
+
+.donut-layout { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; margin-bottom: 16px; }
+.donut-wrap { flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
+.donut-legend { flex: 1; min-width: 180px; display: flex; flex-direction: column; gap: 8px; }
+.donut-legend-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: 13px; padding-bottom: 6px; border-bottom: 1px dashed var(--border); }
+.donut-legend-row:last-child { border-bottom: none; padding-bottom: 0; }
+.donut-legend-row span { display: inline-flex; align-items: center; gap: 8px; color: var(--text-secondary); }
+.donut-legend-row i { width: 11px; height: 11px; border-radius: 3px; display: inline-block; flex-shrink: 0; }
+
+.mix-bars-wrap { display: flex; flex-direction: column; gap: 10px; padding-top: 12px; border-top: 1px solid var(--border); }
+.mix-bar-head { display: flex; justify-content: space-between; gap: 8px; font-size: 12px; color: var(--text-secondary); margin-bottom: 5px; flex-wrap: wrap; }
+.mix-stack { display: flex; height: 12px; border-radius: 999px; overflow: hidden; background: #E2E8F0; gap: 2px; }
+
 dialog.vf-dialog:modal {
   overscroll-behavior: contain;
 }
