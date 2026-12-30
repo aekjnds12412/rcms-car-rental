@@ -18,7 +18,7 @@
   - **Mức giá niêm yết:** `700.000đ – 2.800.000đ / ngày`.
 - **Xem chi tiết & chọn đích danh từng xe:** Khách bấm vào ảnh/tên xe để xem thông số, biểu giá phụ phí và **chọn đúng biển số & màu xe** đang sẵn sàng tại bãi `BAI01` trước khi đặt cọc.
 - **2 hình thức thuê:** Thuê xe tự lái (nhận & trả tại bãi, cần CCCD/GPLX) và Thuê xe có tài xế công ty (đón tận nơi).
-- **Thanh toán chuyển khoản VietQR (MB Bank – Napas 247):** Hiển thị mã VietQR quét trực tiếp, sao chép nhanh STK & nội dung chuyển khoản, nhân viên quầy đối soát trước khi xác nhận.
+- **Thanh toán chuyển khoản QR MB Bank:** Hiển thị mã QR MB Bank quét trực tiếp, sao chép nhanh STK & nội dung chuyển khoản, nhân viên quầy đối soát trước khi xác nhận.
 - **Đầy đủ 7 phân hệ nghiệp vụ, 15 kho dữ liệu (`D1–D15`) & 26 quy tắc nghiệp vụ (`BR-01..BR-26`):** Chốt giá tại phiếu đặt, cọc ≤ 90% giá 1 ngày, hoàn cọc 100% khi hủy sớm mốc 24h, điểm uy tín `0–100`, hạng **VIP giảm 10%**, bảo trì định kỳ, theo dõi phạt nguội CSGT, chấm công/tính lương và xuất CSDL chuẩn **MySQL 8 (`.sql`)**, **JSON** và **SQLite (`.db`)**.
 
 ---
@@ -29,7 +29,7 @@ Mỗi vai trò có tài khoản riêng và chỉ truy cập đúng phân hệ đ
 
 | Vai trò | Mã vai trò | Tài khoản mẫu | Phân hệ phụ trách |
 | --- | :---: | --- | --- |
-| **Khách hàng** | `KH` | `khach_toan` *(hoặc tự đăng ký)* | Tìm xe, xem chi tiết & chọn biển số, đặt xe cọc VietQR, hủy sớm/muộn, xác nhận hợp đồng, theo dõi uy tín & voucher VIP |
+| **Khách hàng** | `KH` | `khach_toan` *(hoặc tự đăng ký)* | Tìm xe, xem chi tiết & chọn biển số, đặt xe cọc MB Bank, hủy sớm/muộn, xác nhận hợp đồng, theo dõi uy tín & voucher VIP |
 | **Nhân viên quầy/bãi** | `NV` | `nhanvien_minh` | Đối soát chuyển khoản QR, phân công tài xế, lập hợp đồng, giao/nhận xe & tính phí, thu tiền mặt, quản lí xe, KH, phạt nguội CSGT, bãi `BAI01`, chấm công |
 | **Tài xế công ty** | `TX` | `taixe_thinh` | Nhận/từ chối chuyến được phân công, theo dõi lịch chạy & phiếu tiền công |
 | **Quản lí vận hành** | `QL` | `quanli_trinh` | Báo cáo doanh thu/hiệu suất/bảo trì, quản lí loại xe & biểu giá, nhân sự/phân ca/lương, chạy tác vụ định kỳ, quản trị kho `D1–D15` & SQLite |
@@ -64,11 +64,11 @@ Sau đó mở trình duyệt tại `http://localhost:8765/`. Mọi tài khoản 
 │   ├── seed.js         # Dữ liệu khởi tạo 12 dòng xe, 18 xe & kho D1–D15
 │   ├── store.js        # Lưu trữ LocalStorage & bộ xuất MySQL 8 (.sql)
 │   ├── engine.js       # Bộ xử lí nghiệp vụ 7 phân hệ & 26 quy tắc BR-01..BR-26
-│   ├── views-customer.js # Trang chủ, tìm kiếm, chi tiết chọn xe & thanh toán VietQR
+│   ├── views-customer.js # Trang chủ, tìm kiếm, chi tiết chọn xe & thanh toán MB Bank
 │   ├── views-ops.js    # Giao diện Nhân viên, Tài xế, Kỹ thuật & Cổng thanh toán
 │   ├── views-manager.js  # Giao diện Quản lí, Báo cáo & Kho dữ liệu D1–D15 / SQLite
 │   ├── icons.js        # Bộ icon SVG ngoại tuyến
 │   └── app.js          # Bộ điều khiển ứng dụng & khóa phân quyền RBAC
-├── images/             # 12 ảnh chụp xe ô tô thực tế & mã VietQR MB Bank
+├── images/             # 12 ảnh chụp xe ô tô thực tế & mã QR MB Bank
 └── vendor/             # sql.js WebAssembly (SQLite 3 chạy trên trình duyệt)
 ```

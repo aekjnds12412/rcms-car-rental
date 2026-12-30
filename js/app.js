@@ -228,7 +228,7 @@
             <div class="auth-kicker">DỊCH VỤ CHO THUÊ Ô TÔ CHUYÊN NGHIỆP</div>
             <h1>Hành trình trọn vẹn cùng dịch vụ cho thuê ô tô RCMS</h1>
             <p class="auth-lead">
-              Đặt xe tự lái hoặc có tài xế chỉ trong vài bước. Đội xe đời mới kiểm định định kỳ, nhận xe linh hoạt tại TP.HCM và thanh toán chuyển khoản VietQR nhanh chóng.
+              Đặt xe tự lái hoặc có tài xế chỉ trong vài bước. Đội xe đời mới kiểm định định kỳ, nhận xe linh hoạt tại TP.HCM và thanh toán chuyển khoản MB Bank nhanh chóng.
             </p>
 
             <ul class="auth-feature-list">
@@ -249,7 +249,7 @@
               <li>
                 <span class="auth-feat-icon">${VF.icon('card', 16)}</span>
                 <div>
-                  <strong>Thanh toán VietQR tức thì</strong>
+                  <strong>Thanh toán MB Bank tức thì</strong>
                   <span>Quét mã MB Bank tiện lợi, xác nhận giữ xe nhanh chóng</span>
                 </div>
               </li>

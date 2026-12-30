@@ -159,7 +159,7 @@
               <span>Giá thuê từ / ngày</span>
             </div>
             <div class="hero-stat-card">
-              <strong>VietQR</strong>
+              <strong>MB Bank</strong>
               <span>Cọc nhanh 24/7</span>
             </div>
           </div>
@@ -622,7 +622,7 @@
         <div class="form-field">
           <label for="bkMethod">Phương thức cọc trực tuyến</label>
           <select id="bkMethod" name="hinhThucCoc">
-            <option value="Chuyển khoản">Chuyển khoản (VietQR)</option>
+            <option value="Chuyển khoản">Chuyển khoản (MB Bank)</option>
             <option value="Thẻ">Thẻ ATM / Quốc tế</option>
             <option value="Ví điện tử">Ví điện tử</option>
           </select>
@@ -714,8 +714,8 @@
     const bodyHtml = `
       <div class="qr-card qr-card-vietqr">
         <div class="vietqr-box">
-          <img src="images/vietqr-rcms.jpg" alt="Mã VietQR MB Bank – NGUYEN TRONG TRINH – 0905032633" width="360" height="436" class="vietqr-img">
-          <div class="vietqr-caption">Quét mã bằng ứng dụng Ngân hàng / VietQR</div>
+          <img src="images/vietqr-rcms.jpg" alt="Mã QR MB Bank – NGUYEN TRONG TRINH – 0905032633" width="360" height="436" class="vietqr-img">
+          <div class="vietqr-caption">Quét mã QR bằng ứng dụng MB Bank / Ngân hàng</div>
         </div>
         <div class="vietqr-details">
           <div style="font-size:12px;color:var(--text-muted);display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
@@ -726,7 +726,7 @@
           <div class="bank-info-list">
             <div class="bank-info-row">
               <span>Ngân hàng</span>
-              <strong>MB Bank (Napas 247 / VietQR)</strong>
+              <strong>MB Bank (Ngân hàng TMCP Quân đội)</strong>
             </div>
             <div class="bank-info-row">
               <span>Chủ tài khoản</span>
@@ -757,7 +757,7 @@
             </div>` : ''}
           </div>
           <div style="font-size:12px;color:var(--text-secondary);margin-top:8px">
-            Vui lòng quét mã VietQR bên trái hoặc chuyển khoản đúng số tiền và nội dung để hệ thống RCMS xác nhận giao dịch.
+            Vui lòng quét mã QR MB Bank bên trái hoặc chuyển khoản đúng số tiền và nội dung để hệ thống RCMS xác nhận giao dịch.
           </div>
         </div>
       </div>
@@ -768,7 +768,7 @@
       </div>
 
       <div class="alert-box alert-info" style="font-size:12.5px">
-        Sau khi khách quét VietQR thanh toán, chọn trạng thái phản hồi từ <strong>Cổng thanh toán</strong> để hoàn tất luồng DFD:
+        Sau khi khách quét mã MB Bank thanh toán, chọn trạng thái phản hồi từ <strong>Cổng thanh toán</strong> để hoàn tất luồng giao dịch:
       </div>
 
       <div class="actions-row">
