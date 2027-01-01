@@ -27,7 +27,7 @@
       d11_bai_do: {
         maBai: 'BAI01',
         tenBai: 'Bãi xe Trung tâm RCMS – TP.HCM',
-        diaChi: 'Số 02 Võ Oanh, Phường 25, Quận Bình Thạnh, TP.HCM',
+        diaChi: 'Số 02 Võ Oanh, Phường Thạnh Mỹ Tây, TP.HCM',
         sucChua: 28,
         tramSac: 'Có'
       },
@@ -561,7 +561,7 @@
           hinhThucThue: 'Có tài xế',
           thoiGianNhan: isoOffset(-1, 8, 0),
           thoiGianTraDuKien: isoOffset(0, 18, 0),
-          diemDon: 'Landmark 81, Quận Bình Thạnh',
+          diemDon: 'Landmark 81, Phường Thạnh Mỹ Tây, TP.HCM',
           maTaiXe: 'TX02',
           trangThaiPhanCong: 'Đã nhận',
           donGiaThue: 2200000,
@@ -836,7 +836,7 @@
           maTaiXe: 'TX02',
           thoiGianNhanDuKien: isoOffset(-1, 8, 0),
           thoiGianTraDuKien: isoOffset(0, 18, 0),
-          diemDon: 'Landmark 81, Quận Bình Thạnh',
+          diemDon: 'Landmark 81, Phường Thạnh Mỹ Tây, TP.HCM',
           donGiaThue: 2200000,
           phuPhiQuaGio: 250000,
           phuPhiThieuNhienLieu: 150000,

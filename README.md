@@ -3,7 +3,7 @@
 Ứng dụng web cho doanh nghiệp cho thuê ô tô **RCMS** (*Rental Car Management System*), phục vụ đồ án môn **Phân tích Thiết kế Hệ thống** & **Quản trị Doanh nghiệp CNTT**.
 
 - **Truy cập trực tuyến 24/24 (GitHub Pages):** https://aekjnds12412.github.io/rcms-car-rental/
-- **Quy mô vận hành:** 1 cửa hàng – 1 bãi đỗ trung tâm duy nhất (`BAI01`) tại **Số 02 Võ Oanh, Phường 25, Quận Bình Thạnh, TP.HCM** (sức chứa 28 ô, có trạm sạc xe điện).
+- **Quy mô vận hành:** 1 cửa hàng – 1 bãi đỗ trung tâm duy nhất (`BAI01`) tại **Số 02 Võ Oanh, Phường Thạnh Mỹ Tây, TP.HCM** (sức chứa 28 ô, có trạm sạc xe điện).
 
 ---
 

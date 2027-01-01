@@ -137,7 +137,7 @@
           <div class="rcms-hero-copy">
             <div class="rcms-hero-kicker">RCMS • CHO THUÊ Ô TÔ TẠI TP.HCM</div>
             <h1>Thuê xe đời mới — Chủ động mọi hành trình</h1>
-            <p class="rcms-hero-sub">Đội xe 5–7 chỗ xăng &amp; điện VinFast kiểm định định kỳ, phục vụ linh hoạt tự lái hoặc có tài xế. Giá thuê công khai, giao nhận nhanh tại Bình Thạnh.</p>
+            <p class="rcms-hero-sub">Đội xe 5–7 chỗ xăng &amp; điện VinFast kiểm định định kỳ, phục vụ linh hoạt tự lái hoặc có tài xế. Giá thuê công khai, giao nhận nhanh tại TP.HCM.</p>
             <div class="rcms-trust-pills">
               <span class="rcms-trust-pill">${VF.icon('shield', 15)} Giá &amp; cọc minh bạch</span>
               <span class="rcms-trust-pill">${VF.icon('clock', 15)} Hủy sớm 24h hoàn 100% cọc</span>
@@ -331,7 +331,7 @@
             <div class="pillar-card">
               <div class="pillar-icon">${VF.icon('car', 20)}</div>
               <h4>Tự lái &amp; Có tài xế</h4>
-              <p>Linh hoạt nhận xe tại bãi RCMS Bình Thạnh (có GPLX) hoặc chọn tài xế công ty đón tận nơi đúng giờ.</p>
+              <p>Linh hoạt nhận xe tại bãi RCMS – Phường Thạnh Mỹ Tây (có GPLX) hoặc chọn tài xế công ty đón tận nơi đúng giờ.</p>
             </div>
             <div class="pillar-card">
               <div class="pillar-icon">${VF.icon('card', 20)}</div>
@@ -448,7 +448,7 @@
             <span class="detail-chip">${VF.icon('users', 14)} ${lx.soCho} chỗ ngồi</span>
             <span class="detail-chip">${VF.icon(isEv ? 'bolt' : 'fuel', 14)} Nhiên liệu: ${VF.esc(lx.nhienLieu)}</span>
             <span class="detail-chip">${VF.icon('wheel', 14)} Tài xế: ${VF.vnd(lx.phiTaiXeNgay)}/ngày</span>
-            <span class="detail-chip">${VF.icon('parking', 14)} Bãi xe RCMS (Bình Thạnh)</span>
+            <span class="detail-chip">${VF.icon('parking', 14)} Bãi xe RCMS (Thạnh Mỹ Tây)</span>
           </div>
         </div>
       </div>
@@ -610,7 +610,7 @@
         </div>
         <div id="bkPickupWrap" class="form-field full" style="${defaultMode === 'Có tài xế' ? '' : 'display:none'}">
           <label for="bkPickup">Điểm đón khách (bắt buộc khi thuê có tài xế)</label>
-          <input id="bkPickup" name="diemDon" type="text" placeholder="Ví dụ: Số 02 Võ Oanh, Quận Bình Thạnh, TP.HCM">
+          <input id="bkPickup" name="diemDon" type="text" placeholder="Ví dụ: Số 02 Võ Oanh, Phường Thạnh Mỹ Tây, TP.HCM">
         </div>
         <div class="form-field">
           <label for="bkVoucher">Voucher ưu đãi VIP</label>
